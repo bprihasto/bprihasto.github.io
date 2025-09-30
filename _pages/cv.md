@@ -13,7 +13,7 @@ Education
 ======
 * B.S. in Mathematics, Institut Teknologi Sepuluh Nopember - Indonesia, 2013
 * M.S. in Mathematics, Institut Teknologi Sepuluh Nopember - Indonesia, 2015
-* Ph.D in Computer Science, National Central University - Taiwan, 2023 
+* Ph.D in Computer Science and Information Engineering, National Central University - Taiwan, 2023 
 
 <!-- Publications
 ======
