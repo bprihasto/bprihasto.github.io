@@ -9,6 +9,15 @@ redirect_from:
 
 {% include base_path %}
 
+### 2025/2026 Ganjil
+- Pengantar Kecerdasan Artifisial
+- Pemrosesan Bahasa Alami
+- Data Mining
+- Teknologi Informasi
+
+### 2024/2025 Ganjil
+- Pembelajaran Mesin
+- Deep Learning
 
 ### 2024/2025 Ganjil
 - Pengantar Kecerdasan Buatan	IF201418	B	Institut Teknologi Kalimantan
