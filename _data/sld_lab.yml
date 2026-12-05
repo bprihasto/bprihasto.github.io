@@ -1,0 +1,26 @@
+short: SLD Lab
+name:
+  id: Laboratorium Kecerdasan Sinyal, Bahasa, dan Data
+  en: Signal, Language & Data Intelligence Lab
+tagline:
+  id: Mengintegrasikan ujaran, audio, visi komputer, dan data untuk kecerdasan artifisial.
+  en: Integrating speech, audio, vision, and data for artificial intelligence.
+clusters:
+  - code: K1
+    title: { id: Sintesis dan konversi suara, en: Speech synthesis and voice conversion }
+    body: { id: 'Sintesis ucapan (TTS), konversi suara non-paralel, dan adaptasi pembicara dengan data terbatas.', en: 'Text-to-speech (TTS), non-parallel voice conversion, and speaker adaptation with limited data.' }
+  - code: K2
+    title: { id: NLP dan campur kode, en: NLP and code-switching }
+    body: { id: 'Pemrosesan bahasa alami, klasifikasi teks, ekstraksi informasi, serta sintesis dan pengenalan ucapan untuk campur kode Indonesia–Inggris dan bahasa daerah.', en: 'Natural language processing, text classification, information extraction, and speech synthesis and recognition for Indonesian–English code-switching and regional languages.' }
+  - code: K3
+    title: { id: Keamanan suara, en: Voice security }
+    body: { id: 'Deteksi suara palsu dan deepfake suara, serta evaluasi ketahanan detektor lintas domain pada data bahasa Indonesia.', en: 'Voice anti-spoofing and audio deepfake detection, with cross-domain evaluation on Indonesian-language data.' }
+  - code: K4
+    title: { id: AI terapan untuk wilayah, en: Applied AI for regional needs }
+    body: { id: 'Teknologi suara dan bahasa untuk pendidikan, layanan publik, dan kesehatan, dengan kebutuhan yang dirumuskan bersama mitra daerah.', en: 'Speech and language technologies for education, public services, and health, guided by needs identified with regional partners.' }
+  - code: M1
+    title: { id: Visi komputer, en: Computer vision }
+    body: { id: 'Deteksi objek dan klasifikasi citra terapan, serta analisis audio-visual untuk mendukung riset suara dan bahasa.', en: 'Applied object detection and image classification, plus audiovisual analysis to support speech and language research.' }
+  - code: M2
+    title: { id: Sains data, en: Data science }
+    body: { id: 'Analitik, klasterisasi, dan pemodelan statistik untuk menilai kualitas, bias, dan keterwakilan data.', en: 'Analytics, clustering, and statistical modeling to assess data quality, bias, and representativeness.' }

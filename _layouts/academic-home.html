@@ -1,0 +1,24 @@
+---
+layout: default
+---
+<main id="main" class="lab-home" tabindex="-1">
+  <header class="lab-hero">
+    <div class="lab-hero__inner">
+      {% assign lab = site.data.sld_lab %}
+      <p class="lab-hero__eyebrow">{{ lab.short | escape }}</p>
+      <h1>{% include bilingual-inline.html id=lab.name.id en=lab.name.en %}</h1>
+      <p class="lab-hero__byline">by Bima Prihasto, Ph.D</p>
+      <p class="lab-hero__intro">{% include bilingual-inline.html id=lab.tagline.id en=lab.tagline.en %}</p>
+      <div class="lab-hero__actions">
+        <a href="{{ '/research/' | relative_url }}"><span data-i18n="id" lang="id">Lihat penelitian</span><span class="i18n-separator" aria-hidden="true"> / </span><span data-i18n="en" lang="en">Explore research</span></a>
+      </div>
+    </div>
+  </header>
+  <div class="lab-home__body">
+    <div class="lab-home__profile">
+      {% include sidebar.html %}
+      <div class="lab-home__biography">{{ content }}</div>
+    </div>
+    {% include research-areas.html %}
+  </div>
+</main>

@@ -1,0 +1,37 @@
+{% assign homepage_url = '/' | absolute_url %}
+{% assign website_id = homepage_url | append: '#website' %}
+{% assign person_id = homepage_url | append: '#bima-prihasto' %}
+{% assign author_photo = site.author.avatar | prepend: '/images/' | absolute_url %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": {{ website_id | jsonify }},
+      "url": {{ homepage_url | jsonify }},
+      "name": "SLD Lab",
+      "alternateName": [{{ site.data.sld_lab.name.id | jsonify }}, {{ site.data.sld_lab.name.en | jsonify }}],
+      "inLanguage": ["id", "en"],
+      "author": {"@id": {{ person_id | jsonify }}}
+    },
+    {
+      "@type": "Person",
+      "@id": {{ person_id | jsonify }},
+      "url": {{ homepage_url | jsonify }},
+      "name": "Bima Prihasto",
+      "honorificSuffix": "Ph.D.",
+      "jobTitle": "Dosen dan peneliti",
+      "worksFor": {"@type": "EducationalOrganization", "name": "Institut Teknologi Kalimantan"},
+      "knowsAbout": ["Speech Processing", "Natural Language Processing", "Deep Learning", "Machine Learning", "Computer Vision"],
+      "image": {{ author_photo | jsonify }},
+      "sameAs": [
+        {{ site.author.orcid | jsonify }},
+        {{ site.author.googlescholar | jsonify }},
+        "https://sinta.kemdiktisaintek.go.id/authors/profile/6195531",
+        "https://github.com/bprihasto"
+      ]
+    }
+  ]
+}
+</script>

@@ -1,0 +1,13 @@
+---
+layout: null
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- unless site.search_preview %}
+{%- assign indexed = site.pages | where: 'search_index', true | sort: 'url' %}
+{%- for entry in indexed %}
+  <url><loc>{{ entry.url | absolute_url | xml_escape }}</loc></url>
+{%- endfor %}
+{%- endunless %}
+</urlset>

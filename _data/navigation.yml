@@ -1,22 +1,21 @@
-# main links links
 main:
-  - title: "Publications"
+  - title: "Beranda / Home"
+    title_id: "Beranda"
+    title_en: "Home"
+    url: /
+  - title: "Publikasi / Publications"
+    title_id: "Publikasi"
+    title_en: "Publications"
     url: /publications/
-
-  # - title: "Talks"
-  #   url: /talks/    
-
-  - title: "Teaching"
-    url: /teaching/    
-    
-  - title: "Projects"
+  - title: "Pengajaran / Teaching"
+    title_id: "Pengajaran"
+    title_en: "Teaching"
+    url: /teaching/
+  - title: "Penelitian / Research"
+    title_id: "Penelitian"
+    title_en: "Research"
+    url: /research/
+  - title: "Proyek / Projects"
+    title_id: "Proyek"
+    title_en: "Projects"
     url: /portfolio/
-        
-  # - title: "Blog Posts"
-  #   url: /year-archive/
-    
-  - title: "CV"
-    url: /cv/
-    
-  # - title: "Guide"
-  #   url: /markdown/

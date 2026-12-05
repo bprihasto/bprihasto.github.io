@@ -1,14 +1,14 @@
 ---
 layout: archive
-title: "Portfolio"
+title: "Proyek / Projects"
+title_id: "Proyek"
+title_en: "Projects"
 permalink: /portfolio/
 author_profile: true
+search_index: true
+seo_title: "Proyek Penelitian | SLD Lab"
+description: "Proyek hibah penelitian Bima Prihasto dan SLD Lab, termasuk riset pemrosesan wicara, visi komputer, dan kecerdasan artifisial."
 ---
-
-{% include base_path %}
-
-
-{% for post in site.portfolio %}
-  {% include archive-single.html %}
-{% endfor %}
-
+<div class="tridarma-details">
+{% include tridarma-records.html categories="research" grants=true %}
+</div>
