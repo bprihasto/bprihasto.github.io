@@ -47,7 +47,7 @@
     });
     if (save) { try { localStorage.setItem(key, lang); } catch (e) { /* storage may be blocked */ } }
   }
-  var initial = 'id';
+  var initial = 'en';
   try { var saved = localStorage.getItem(key); if (saved === 'id' || saved === 'en') initial = saved; } catch (e) { /* use default */ }
   Array.prototype.forEach.call(buttons, function (button) {
     button.addEventListener('click', function () {
