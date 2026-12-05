@@ -46,7 +46,25 @@ a:focus-visible { outline: 3px solid #9a5a17; outline-offset: 3px; }
 }
 .skip-link:not(:focus) { clip-path: inset(50%); }
 
-.academic-header { background: #fff; border-bottom: 1px solid var(--line); }
+html { scroll-padding-block-start: calc(var(--academic-header-height, 7rem) + .5rem); }
+.skip-link:focus { position: fixed; }
+.academic-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 10;
+  flex: 0 0 auto;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+@media (max-width: 39.999em) {
+  html:not(.i18n-ready) .academic-header { position: static; }
+  .academic-header:has(.academic-menu-toggle[aria-expanded="true"]) {
+    max-height: 78vh;
+    max-height: 78dvh;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+  }
+}
 .academic-header__inner,
 #main.academic-layout,
 .page__footer footer {
