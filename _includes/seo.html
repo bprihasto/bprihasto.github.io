@@ -6,14 +6,12 @@
 {% endif %}
 {% assign seo_url = seo_url | default: site.github.url %}
 
-{% if page.title %}
-  {% assign seo_title = page.title | append: " " | append: site.title_separator | append: " " | append: site.title %}
-{% endif %}
-
-{% assign seo_title = page.seo_title | default: seo_title %}
-
-{% if seo_title %}
-  {% assign seo_title = seo_title | markdownify | strip_html | strip_newlines | escape_once %}
+{% if page.seo_title %}
+  {% assign seo_title = page.seo_title | strip_newlines | escape_once %}
+{% elsif page.title %}
+  {% assign seo_title = page.title | markdownify | strip_html | strip_newlines | strip | escape_once | append: ' ' | append: site.title_separator | append: ' ' %}
+  {% assign seo_site_title = site.title | escape_once %}
+  {% assign seo_title = seo_title | append: seo_site_title %}
 {% endif %}
 
 {% if site.url %}

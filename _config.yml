@@ -7,7 +7,7 @@
 
 # Site Settings
 locale                   : "en-US"
-title                    : "SLD Lab"
+title                    : "Bima Prihasto | SLD Lab"
 title_separator          : "-"
 name                     : &name "Bima Prihasto"
 description              : &description "Speech, Language & Data Intelligence Lab — Bima Prihasto"

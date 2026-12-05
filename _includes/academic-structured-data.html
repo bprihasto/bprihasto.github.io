@@ -10,8 +10,8 @@
       "@type": "WebSite",
       "@id": {{ website_id | jsonify }},
       "url": {{ homepage_url | jsonify }},
-      "name": "SLD Lab",
-      "alternateName": [{{ site.data.sld_lab.name.id | jsonify }}, {{ site.data.sld_lab.name.en | jsonify }}],
+      "name": {{ site.title | jsonify }},
+      "alternateName": [{{ site.data.sld_lab.short | jsonify }}, {{ site.data.sld_lab.name.id | jsonify }}, {{ site.data.sld_lab.name.en | jsonify }}],
       "inLanguage": ["id", "en"],
       "author": {"@id": {{ person_id | jsonify }}}
     },
