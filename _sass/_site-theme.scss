@@ -1,0 +1,78 @@
+/* Light is the default even when the operating system prefers dark. */
+:root {
+  color-scheme: light;
+  --theme-surface: #fff;
+  --theme-control-line: #718692;
+}
+
+.theme-switcher {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  color: var(--muted);
+  font-size: .9375rem;
+  font-weight: 650;
+}
+.theme-switcher[hidden] { display: none; }
+.theme-switching *, .theme-switching *::before, .theme-switching *::after { transition: none !important; }
+.theme-switcher label { color: inherit; margin: 0; }
+.theme-switcher select {
+  width: auto;
+  min-height: 2.75rem;
+  margin: 0;
+  padding: .3rem .4rem;
+  border: 1px solid var(--theme-control-line);
+  border-radius: .4rem;
+  background: var(--theme-surface);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+@media (max-width: 39.999em) {
+  .academic-menu-toggle:not([hidden])[aria-expanded="false"] ~ .theme-switcher { display: none; }
+  .theme-switcher {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    justify-content: space-between;
+    padding-block: .45rem .15rem;
+    border-top: 1px solid var(--line);
+  }
+}
+@media (min-width: 40em) {
+  .academic-header__inner:has(.theme-switcher:not([hidden])) { grid-template-columns: minmax(0, 1fr) auto auto; }
+  .theme-switcher { grid-column: 3; grid-row: 1; justify-self: end; }
+}
+@media (min-width: 68em) {
+  .academic-header__inner:has(.theme-switcher:not([hidden])) { grid-template-columns: auto minmax(0, 1fr) auto auto; }
+  .theme-switcher { grid-column: 4; grid-row: 1; }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #101923;
+  --theme-surface: #172534;
+  --ink: #e8f0f7;
+  --muted: #becdd9;
+  --link: #9bd8f3;
+  --accent: #7bc5de;
+  --line: #405669;
+  --tint: #213446;
+  --theme-control-line: #8299ab;
+
+  .academic-header, .academic-menu-toggle, .academic-profile, .skip-link { background: var(--theme-surface); }
+  .academic-menu-toggle[aria-expanded="true"], .language-switcher button:hover,
+  .academic-profile .profile-links__list a:has(.profile-link-icon):hover { background: var(--tint); }
+  .language-switcher button[aria-pressed="true"] { border-color: var(--theme-control-line); }
+  .lab-hero, .page__footer { background-color: #0a1422; }
+  .lab-areas__number { color: #a4e2dc; }
+  .page__content :is(th, td), .archive :is(th, td),
+  .page__content hr, .archive hr { border-color: var(--line); }
+  thead { background: var(--tint); color: var(--ink); }
+  :not(pre) > code { color: var(--ink); background: var(--tint); }
+  pre code { color: #203143; }
+  a:hover { color: #d3efff; }
+  .lab-hero__actions a:hover { color: #102337; }
+  :focus-visible { outline: 3px solid #fac681; outline-offset: 3px; }
+  .lab-hero__actions a:focus-visible { outline-color: #fff; }
+}

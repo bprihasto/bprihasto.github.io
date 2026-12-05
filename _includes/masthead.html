@@ -2,7 +2,7 @@
 <header class="academic-header">
   <div class="academic-header__inner">
     <a class="academic-brand" href="{{ base_path }}/">{{ site.data.sld_lab.short | default: site.name | escape }}</a>
-    <button class="academic-menu-toggle" type="button" aria-controls="academic-main-nav" aria-expanded="false" hidden>
+    <button class="academic-menu-toggle" type="button" aria-controls="academic-main-nav academic-theme" aria-expanded="false" hidden>
       <span class="academic-menu-toggle__icon" aria-hidden="true"></span><span>Menu</span>
     </button>
     <nav id="academic-main-nav" class="academic-header__nav" aria-label="Navigasi utama / Main navigation">
@@ -16,6 +16,13 @@
     <div class="language-switcher" role="group" aria-label="Bahasa / Language" hidden>
       <button type="button" data-language="id" lang="id" aria-label="ID — Bahasa Indonesia" title="Bahasa Indonesia" aria-pressed="false">ID</button>
       <button type="button" data-language="en" lang="en" aria-label="EN — English" title="English" aria-pressed="false">EN</button>
+    </div>
+    <div id="academic-theme" class="theme-switcher" hidden>
+      <label for="site-theme"><span data-i18n="id" lang="id">Tema</span><span class="i18n-separator" aria-hidden="true"> / </span><span data-i18n="en" lang="en">Theme</span></label>
+      <select id="site-theme">
+        <option value="light" data-id="Terang" data-en="Light">Terang</option>
+        <option value="dark" data-id="Gelap" data-en="Dark">Gelap</option>
+      </select>
     </div>
   </div>
 </header>
