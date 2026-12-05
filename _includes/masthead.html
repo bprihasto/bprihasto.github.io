@@ -2,7 +2,10 @@
 <header class="academic-header">
   <div class="academic-header__inner">
     <a class="academic-brand" href="{{ base_path }}/">{{ site.data.sld_lab.short | default: site.name | escape }}</a>
-    <nav class="academic-header__nav" aria-label="Navigasi utama / Main navigation">
+    <button class="academic-menu-toggle" type="button" aria-controls="academic-main-nav" aria-expanded="false" hidden>
+      <span class="academic-menu-toggle__icon" aria-hidden="true"></span><span>Menu</span>
+    </button>
+    <nav id="academic-main-nav" class="academic-header__nav" aria-label="Navigasi utama / Main navigation">
       <ul class="academic-nav">
         {% for link in site.data.navigation.main %}
           {% if link.url contains 'http' %}{% assign domain = '' %}{% else %}{% assign domain = base_path %}{% endif %}
