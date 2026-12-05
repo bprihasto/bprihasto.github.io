@@ -1,5 +1,9 @@
 (function () {
   'use strict';
+  // Use native anchor scrolling so CSS scroll-padding clears the sticky header.
+  if (window.jQuery) window.jQuery(function ($) {
+    $('.pub-sections a').off('click.smoothscroll');
+  });
   document.querySelectorAll('.pub-filter').forEach(function (filter) {
     var select = filter.querySelector('select');
     var list = document.getElementById(select.getAttribute('aria-controls'));
