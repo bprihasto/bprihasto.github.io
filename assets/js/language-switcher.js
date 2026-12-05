@@ -3,6 +3,19 @@
  * content is never hidden. Without JavaScript all variants remain visible. */
 (function () {
   'use strict';
+  var menu = document.querySelector('.academic-menu-toggle');
+  if (menu) {
+    menu.addEventListener('click', function () {
+      menu.setAttribute('aria-expanded', String(menu.getAttribute('aria-expanded') !== 'true'));
+    });
+    menu.closest('.academic-header').addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape' || !menu.offsetWidth || menu.getAttribute('aria-expanded') !== 'true') return;
+      menu.setAttribute('aria-expanded', 'false');
+      menu.focus();
+      event.preventDefault();
+    });
+    menu.hidden = false;
+  }
   var controls = document.querySelector('.language-switcher');
   if (!controls) return;
   var buttons = controls.querySelectorAll('[data-language]');
