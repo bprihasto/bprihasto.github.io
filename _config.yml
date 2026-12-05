@@ -7,10 +7,10 @@
 
 # Site Settings
 locale                   : "en-US"
-title                    : "Bima's Homepages"
+title                    : "SLD Lab"
 title_separator          : "-"
 name                     : &name "Bima Prihasto"
-description              : &description "personal description"
+description              : &description "Signal, Language & Data Intelligence Lab — Bima Prihasto"
 url                      : https://bprihasto.github.io # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "bprihasto/bprihasto.github.io"
@@ -80,9 +80,9 @@ analytics:
 
 # Site Author
 author:
-  name             : "Bima Prihasto"
+  name             : "Bima Prihasto, Ph.D"
   avatar           : "bima_photo.jpeg"
-  bio              : "Machine Learning, Speech Processing, Computer Vision"
+  bio              : "Speech Processing, Natural Language Processing, Deep Learning, Machine Learning, Computer Vision"
   location         : 
   employer         :
   pubmed           : 
@@ -103,7 +103,32 @@ author:
   impactstory      : #"https://profiles.impactstory.org/u/xxxx-xxxx-xxxx-xxxx"
   lastfm           : 
   linkedin         : "https://www.linkedin.com/in/bima-prihasto-ph-d-575075a6/"
-  orcid            : "https://orcid.org/0000-0001-8933-7563"
+  orcid            : "https://orcid.org/0009-0005-8299-0961"
+  academic_links:
+    - label: "ORCID"
+      icon: "ai ai-orcid"
+      tone: "orcid"
+      url: "https://orcid.org/0009-0005-8299-0961"
+    - label: "Web of Science"
+      image: "/assets/images/profiles/clarivate.svg"
+      tone: "wos"
+      url: "https://www.webofscience.com/wos/author/record/JZT-9143-2024"
+    - label: "Scopus"
+      image: "/assets/images/profiles/scopus.svg"
+      tone: "scopus"
+      url: "https://www.scopus.com/authid/detail.uri?authorId=57190864340"
+    - label: "Google Scholar"
+      icon: "ai ai-google-scholar"
+      tone: "scholar"
+      url: "https://scholar.google.com/citations?user=AAhL8J8AAAAJ&hl=en"
+    - label: "SINTA"
+      badge: "S"
+      tone: "sinta"
+      url: "https://sinta.kemdiktisaintek.go.id/authors/profile/6195531"
+    - label: "GitHub"
+      url: "https://github.com/bprihasto"
+      icon: "fab fa-github"
+      tone: "github"
   pinterest        :
   soundcloud       :
   stackoverflow    : # http://stackoverflow.com/users/123456/username
@@ -261,14 +286,12 @@ timezone: America/Los_Angeles # http://en.wikipedia.org/wiki/List_of_tz_database
 # Plugins
 plugins:
   - jekyll-paginate
-  - jekyll-sitemap
   - jekyll-gist
   - jekyll-feed
   - jekyll-redirect-from
 # mimic GitHub Pages with --safe
 whitelist:
   - jekyll-paginate
-  - jekyll-sitemap
   - jekyll-gist
   - jekyll-feed
   - jemoji

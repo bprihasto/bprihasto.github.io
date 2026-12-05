@@ -1,0 +1,8 @@
+<ul class="lab-areas__grid">
+  {% for cluster in include.clusters %}
+    <li><span class="lab-areas__number">{{ cluster.code }}</span>
+      <h4>{% include bilingual-inline.html id=cluster.title.id en=cluster.title.en %}</h4>
+      <p>{% include bilingual-inline.html id=cluster.body.id en=cluster.body.en %}</p>
+    </li>
+  {% endfor %}
+</ul>

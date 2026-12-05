@@ -4,7 +4,7 @@
   {% assign author = site.data.authors[page.author] %}{% else %}{% assign author = site.author %}
 {% endif %}
 
-<div itemscope itemtype="http://schema.org/Person">
+<div class="academic-profile" itemscope itemtype="http://schema.org/Person">
 
   <div class="author__avatar">
     {% if author.avatar contains "://" %}
@@ -19,9 +19,9 @@
     {% if author.bio %}<p class="author__bio">{{ author.bio }}</p>{% endif %}
   </div>
 
-  <div class="author__urls-wrapper">
-    <button class="btn btn--inverse">Follow</button>
-    <ul class="author__urls social-icons">
+  <details class="profile-links">
+    <summary><span data-i18n="id" lang="id">Tautan profil</span><span class="i18n-separator" aria-hidden="true"> / </span><span data-i18n="en" lang="en">Profile links</span></summary>
+    <ul class="profile-links__list social-icons">
       {% if author.location %}
         <li><i class="fa fa-fw fa-map-marker" aria-hidden="true"></i> {{ author.location }}</li>
       {% endif %}
@@ -32,8 +32,13 @@
         <li><a href="{{ author.uri }}"><i class="fas fa-fw fa-link" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].website_label | default: "Website" }}</a></li>
       {% endif %}
       {% if author.email %}
-        <li><a href="mailto:{{ author.email }}"><i class="fas fa-fw fa-envelope" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].email_label | default: "Email" }}</a></li>
+        <li><a href="mailto:{{ author.email }}"><span class="profile-link-icon profile-link-icon--email" aria-hidden="true"><i class="fas fa-envelope"></i></span><span class="profile-link-label">{{ site.data.ui-text[site.locale].email_label | default: "Email" }}</span></a></li>
       {% endif %}
+      {% if author.academic_links %}
+        {% for profile in author.academic_links %}
+          <li><a href="{{ profile.url | escape }}" target="_blank" rel="noopener noreferrer"><span class="profile-link-icon profile-link-icon--{{ profile.tone | default: 'neutral' | escape }}" aria-hidden="true">{% if profile.image %}<img src="{{ profile.image | relative_url }}" alt="" width="16" height="16" style="width:16px;height:16px;max-width:16px;max-height:16px">{% elsif profile.badge %}<b>{{ profile.badge | escape }}</b>{% else %}<i class="{{ profile.icon | default: 'fas fa-link' | escape }}"></i>{% endif %}</span><span class="profile-link-label">{{ profile.label | escape }}</span></a></li>
+        {% endfor %}
+      {% else %}
       {% if author.keybase %}
         <li><a href="https://keybase.io/{{ author.keybase }}"><i class="fas fa-fw fa-key" aria-hidden="true"></i> Keybase</a></li>
       {% endif %}
@@ -117,7 +122,8 @@
       {% endif %}
       {% if author.wikipedia %}
         <li><a href="https://en.wikipedia.org/wiki/User:{{ author.wikipedia }}"><i class="fab fa-fw fa-wikipedia-w" aria-hidden="true"></i> Wikipedia</a></li>
-{% endif %}
+      {% endif %}
+      {% endif %}
     </ul>
-  </div>
+  </details>
 </div>

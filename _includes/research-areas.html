@@ -1,0 +1,9 @@
+<div class="lab-areas">
+  <h2>{% include bilingual-inline.html id="Fokus riset SLD Lab" en="SLD Lab research focus" %}</h2>
+  {% assign core = site.data.sld_lab.clusters | slice: 0, 4 %}
+  {% assign supporting = site.data.sld_lab.clusters | slice: 4, 2 %}
+  <h3>{% include bilingual-inline.html id="Klaster inti" en="Core clusters" %}</h3>
+  {% include lab-cluster-grid.html clusters=core %}
+  <h3>{% include bilingual-inline.html id="Klaster pendukung" en="Supporting clusters" %}</h3>
+  {% include lab-cluster-grid.html clusters=supporting %}
+</div>

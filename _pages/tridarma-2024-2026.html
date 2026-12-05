@@ -1,0 +1,67 @@
+---
+layout: archive
+title: "Tridarma 2024–2026 / Academic Activities 2024–2026"
+title_id: "Tridarma 2024–2026"
+title_en: "Academic Activities 2024–2026"
+excerpt: "Ringkasan penelitian, pengabdian, publikasi, dan pengajaran / Research, community engagement, publications, and teaching."
+permalink: /tridarma-2024-2026/
+author_profile: true
+search_index: true
+seo_title: "Tridarma 2024–2026 | Bima Prihasto"
+description: "Ringkasan penelitian, pengabdian, dan publikasi Bima Prihasto pada periode 2024–2026."
+---
+{% assign data = site.data.tridarma_2024_2026 %}
+{% assign languages = 'id,en' | split: ',' %}
+{% assign categories = 'research,publications,books,undated_ip,teaching,supervision' | split: ',' %}
+{% assign years = '2026,2025,2024' | split: ',' %}
+<nav class="language-jump" aria-label="Bahasa / Language">
+  <a href="#tridarma-id" lang="id">Bahasa Indonesia</a> <span aria-hidden="true"> / </span> <a href="#tridarma-en" lang="en">English</a>
+</nav>
+{% for lang in languages %}
+{% if lang == 'id' %}
+  {% assign headings = 'Penelitian|Publikasi|Buku|Hak cipta tanpa tahun|Pengajaran|Bimbingan dan ujian tugas akhir' | split: '|' %}
+  {% assign metrics = 'Penelitian|Pengabdian|Publikasi Scopus|Publikasi SINTA|Buku|HKI|Bimbingan / ujian TA' | split: '|' %}
+  {% assign summary = 'Ringkasan tahunan' %}{% assign metric_label = 'Indikator' %}
+  {% assign lead = 'Ketua' %}{% assign member = 'Anggota' %}
+  {% assign index_label = 'Indeks tercatat' %}{% assign rank_label = 'Peringkat tercatat' %}
+  {% assign no_venue = 'Nama jurnal atau forum tidak tercantum' %}{% assign no_doi = 'DOI tidak tercantum' %}
+{% else %}
+  {% assign headings = 'Research|Publications|Books|Undated copyright records|Teaching|Thesis supervision and examination' | split: '|' %}
+  {% assign metrics = 'Research projects|Community engagement|Scopus publications|SINTA publications|Books|Intellectual property|Thesis supervision / examination' | split: '|' %}
+  {% assign summary = 'Annual snapshot' %}{% assign metric_label = 'Indicator' %}
+  {% assign lead = 'Project lead' %}{% assign member = 'Team member' %}
+  {% assign index_label = 'Indexes as listed' %}{% assign rank_label = 'Rank as listed' %}
+  {% assign no_venue = 'Journal or venue not listed' %}{% assign no_doi = 'DOI not listed' %}
+{% endif %}
+<section class="tridarma" lang="{{ lang }}" id="tridarma-{{ lang }}">
+  {% if lang == 'id' %}
+  <p>Cuplikan kegiatan Bima Prihasto dalam cakupan Magister Manajemen Teknologi untuk 2024–2026, berdasarkan data SINTA per <time datetime="2026-12-02">2 Desember 2026</time>. Ini bukan daftar lengkap kegiatan sepanjang karier.</p>
+  {% else %}
+  <p>A 2024–2026 snapshot of Bima Prihasto’s activities in the scope of the Master of Technology Management program, based on SINTA data as of <time datetime="2026-12-02">2 December 2026</time>. This is not a complete career record.</p>
+  {% endif %}
+  <nav class="tridarma-nav" aria-label="{% if lang == 'id' %}Isi halaman{% else %}On this page{% endif %}">
+    <ul>
+      <li><a href="#summary-{{ lang }}">{{ summary }}</a></li>
+      {% for category in categories %}<li><a href="#{{ category }}-{{ lang }}">{{ headings[forloop.index0] }}</a></li>{% endfor %}
+    </ul>
+  </nav>
+  <h2 id="summary-{{ lang }}">{{ summary }}</h2>
+  <table class="tridarma-summary" aria-labelledby="summary-{{ lang }}">
+    <thead><tr><th scope="col">{{ metric_label }}</th><th scope="col">2024</th><th scope="col">2025</th><th scope="col">2026</th></tr></thead>
+    <tbody>
+    {% for metric in data.summary %}
+      <tr data-metric="{{ metric[0] }}"><th scope="row">{{ metrics[forloop.index0] }}</th>{% for value in metric[1] %}<td>{{ value }}</td>{% endfor %}</tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% if lang == 'id' %}
+  <p>Angka di atas mengikuti ringkasan sumber. Scopus dan SINTA adalah kategori indeks, bukan total semua publikasi. Nol untuk HKI dan bimbingan/ujian TA berarti tidak ada entri bertahun yang tercatat dalam ringkasan ini, bukan bukti bahwa kegiatannya tidak pernah ada.</p>
+  {% else %}
+  <p>These figures follow the source summary. Scopus and SINTA are indexing categories, not the total number of publications. Zeros for intellectual property and thesis supervision/examination mean no dated entries were recorded in this summary, not that no such activity took place.</p>
+  {% endif %}
+  {% assign destinations = '/research/|/publications/#publications|/publications/#books|/publications/#undated_ip|/teaching/|/bimbingan-penelitian/' | split: '|' %}
+  {% for category in categories %}
+    <h2 id="{{ category }}-{{ lang }}"><a href="{{ destinations[forloop.index0] | relative_url }}{% if destinations[forloop.index0] contains "#" %}-{{ lang }}{% endif %}">{{ headings[forloop.index0] }}</a></h2>
+  {% endfor %}
+</section>
+{% endfor %}

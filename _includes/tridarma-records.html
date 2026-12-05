@@ -1,0 +1,80 @@
+{% assign data = site.data.tridarma_2024_2026 %}
+{% assign languages = 'id,en' | split: ',' %}
+{% assign categories = 'research,engagement,publications,books,undated_ip,teaching,supervision' | split: ',' %}
+{% assign years = '2026,2025,2024' | split: ',' %}
+{% assign all_categories = categories %}
+{% assign categories = include.categories | split: ',' %}
+{% for lang in languages %}
+{% if lang == 'id' %}
+  {% assign headings = 'Penelitian|Pengabdian kepada masyarakat|Publikasi|Buku|Hak cipta tanpa tahun|Pengajaran|Bimbingan dan ujian tugas akhir' | split: '|' %}
+  {% assign metrics = 'Penelitian|Pengabdian|Publikasi Scopus|Publikasi SINTA|Buku|HKI|Bimbingan / ujian TA' | split: '|' %}
+  {% assign summary = 'Ringkasan tahunan' %}{% assign metric_label = 'Indikator' %}
+  {% assign lead = 'Ketua' %}{% assign member = 'Anggota' %}
+  {% assign index_label = 'Indeks tercatat' %}{% assign rank_label = 'Peringkat tercatat' %}
+  {% assign no_venue = 'Nama jurnal atau forum tidak tercantum' %}{% assign no_doi = 'DOI tidak tercantum' %}
+{% else %}
+  {% assign headings = 'Research|Community engagement|Publications|Books|Undated copyright records|Teaching|Thesis supervision and examination' | split: '|' %}
+  {% assign metrics = 'Research projects|Community engagement|Scopus publications|SINTA publications|Books|Intellectual property|Thesis supervision / examination' | split: '|' %}
+  {% assign summary = 'Annual snapshot' %}{% assign metric_label = 'Indicator' %}
+  {% assign lead = 'Project lead' %}{% assign member = 'Team member' %}
+  {% assign index_label = 'Indexes as listed' %}{% assign rank_label = 'Rank as listed' %}
+  {% assign no_venue = 'Journal or venue not listed' %}{% assign no_doi = 'DOI not listed' %}
+{% endif %}
+<section class="tridarma" lang="{{ lang }}">
+  {% for category in categories %}
+  {% assign heading_index = 0 %}
+  {% for item in all_categories %}{% if item == category %}{% assign heading_index = forloop.index0 %}{% endif %}{% endfor %}
+  {% if include.grants %}
+    <h2>{% if lang == 'id' %}Hibah penelitian 2024–2026{% else %}Research grants, 2024–2026{% endif %}</h2>
+  {% else %}
+    <h2 id="{{ category }}-{{ lang }}">{{ headings[heading_index] }}</h2>
+  {% endif %}
+  {% if category == 'research' or category == 'engagement' %}
+    {% if include.grants %}
+      {% if lang == 'id' %}<p>Proyek yang dicatat dengan skema hibah internal atau kompetitif nasional.</p>{% else %}<p>Projects listed under internal grant or national competitive funding schemes.</p>{% endif %}
+    {% elsif lang == 'id' %}<p>{{ data[category].size }} kegiatan tercatat. Tahun dan peran mengikuti sumber; daftar ini tidak menyatakan status penyelesaian.</p>
+    {% else %}<p>{{ data[category].size }} activities recorded. Years and roles are as listed; these records do not indicate completion status.</p>{% endif %}
+  {% elsif category == 'publications' %}
+    {% if lang == 'id' %}
+    <p>{{ data.publications.size }} entri dari semua indeks yang tercantum di sumber. Tahun, indeks, peringkat, dan metadata mengikuti cuplikan ini; sebagian tahun atau metadata dapat berbeda dari bibliografi historis pada halaman ini atau laman penerbit. Jenis kontribusi tidak disimpulkan dari judul atau venue saja.</p>
+    {% else %}
+    <p>{{ data.publications.size }} entries across all indexes listed in the source. Years, indexes, ranks, and metadata follow this snapshot and may differ from the historical bibliography on this page or publisher pages. Titles and venues alone do not establish the type of contribution.</p>
+    {% endif %}
+  {% elsif category == 'undated_ip' %}
+    {% if lang == 'id' %}<p>{{ data.undated_ip.size }} entri hak cipta yang dapat ditampilkan. Sumber tidak mencantumkan tahun, sehingga entri ini tidak dimasukkan ke total 2024–2026. Kemunculan judul yang sama di bagian Buku tidak berarti dua karya berbeda.</p>
+    {% else %}<p>{{ data.undated_ip.size }} copyright records can be shown here. The source gives no dates, so they are not included in the 2024–2026 totals. A title appearing under both Books and Copyright does not imply two distinct works.</p>{% endif %}
+    <ul class="tridarma-records" data-records="{{ category }}">
+      {% for record in data[category] %}<li><span class="record-title">{{ record.title | escape }}</span></li>{% endfor %}
+    </ul>
+  {% elsif category == 'teaching' %}
+    {% if lang == 'id' %}<p>Cuplikan ini tidak memuat baris mata kuliah. Riwayat di atas berasal dari sumber sebelumnya.</p>
+    {% else %}<p>This snapshot contains no course rows. The history above comes from the earlier site records.</p>{% endif %}
+  {% elsif category == 'supervision' %}
+    {% if lang == 'id' %}<p>Hanya angka agregat pada ringkasan yang ditampilkan. Tab rinci tidak memuat baris bimbingan atau ujian, sehingga jumlah kegiatan sebenarnya tidak dapat disimpulkan. Lihat <a href="{{ '/bimbingan-penelitian/' | relative_url }}">cara berdiskusi tentang bimbingan penelitian</a>.</p>
+    {% else %}<p>Only the summary aggregates are shown. The detailed tab has no supervision or examination rows, so actual activity totals cannot be inferred. See <a href="{{ '/bimbingan-penelitian/' | relative_url }}">how to discuss research supervision</a>.</p>{% endif %}
+  {% endif %}
+  {% if category == 'research' or category == 'engagement' or category == 'publications' or category == 'books' %}
+    {% for year_text in years %}
+      {% assign year = year_text | plus: 0 %}
+      {% assign records = data[category] | where: 'year', year %}
+      {% if include.grants %}{% assign records = records | where_exp: 'r', 'r.grant' %}{% endif %}
+      {% if records.size > 0 %}
+      <h3>{{ year }}</h3>
+      <ul class="tridarma-records" data-records="{{ category }}" data-year="{{ year }}">
+        {% for record in records %}
+        <li><span class="record-title">{{ record.title | escape }}</span>
+        {% if record.role %}<span class="record-meta record-role">{% if record.role == 'lead' %}{{ lead }}{% else %}{{ member }}{% endif %}</span>{% endif %}
+        {% if category == 'publications' %}
+          <span class="record-meta record-venue">{{ record.venue | default: no_venue | escape }}</span>
+          <span class="record-meta">{{ index_label }}: <span class="record-indexes">{{ record.indexes | join: ', ' | escape }}</span>{% if record.rank %} · {{ rank_label }}: <span class="record-rank">{{ record.rank | escape }}</span>{% endif %}</span>
+          {% if record.doi %}<a class="record-doi" href="{{ record.doi | escape }}">DOI: {{ record.doi | remove_first: 'https://doi.org/' | escape }}</a>{% else %}<span class="record-meta record-doi-missing">{{ no_doi }}</span>{% endif %}
+        {% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+  {% endfor %}
+</section>
+{% endfor %}

@@ -1,0 +1,241 @@
+# Reviewed public fields only. Titles preserve workbook wording.
+summary:
+  research:
+  - 5
+  - 2
+  - 3
+  engagement:
+  - 1
+  - 1
+  - 2
+  scopus:
+  - 2
+  - 3
+  - 1
+  sinta:
+  - 3
+  - 2
+  - 0
+  books:
+  - 0
+  - 1
+  - 1
+  ip:
+  - 0
+  - 0
+  - 0
+  supervision:
+  - 0
+  - 0
+  - 0
+research:
+- title: PENGUJIAN INJEKSI BAHAN BAKAR BIODIESEL PADA KAPAL NELAYAN TRADISIONAL
+  year: 2026
+  role: member
+  grant: internal_hibah
+- title: RANCANG BANGUN MODEL SKIM BERBASIS MULTI-HEAD SELF-ATTENTION UNTUK SPEECH SEPARATION MULTI-PEMBICARA.
+  year: 2026
+  role: lead
+  grant: internal_hibah
+- title: Pengembangan Model Anti-Spoofing Countermeasure untuk Skenario Bahasa Indonesia Berbasis Sumber Daya Terbatas guna Meningkatkan Keamanan Otentikasi Suara
+  year: 2026
+  role: lead
+  grant: national_competitive
+- title: ANALISA KECEPATAN PENGKABUTAN BAHAN BAKAR BIODIESEL PADA MESIN KAPAL IKAN DENGAN VISI KOMPUTER
+  year: 2025
+  role: member
+- title: DETEKSI DINI PERILAKU ANOMALI MENGGUNAKAN KOMBINASI ANALISIS POSE TUBUH DAN TEKNOLOGI PENGENALAN WAJAH BERBASIS KECERDASAN BUATAN
+  year: 2025
+  role: member
+- title: SISTEM TRANSPORTASI CERDAS DENGAN TEKNOLOGI ON-BOARD DAN DEEP LEARNING
+  year: 2024
+  role: lead
+  grant: internal_hibah
+- title: KLASIFIKASI AUDIO SIRINE AMBULANS MENGGUNAKAN CONVULUTIONAL NEURAL NETWORK UNTUK DETEKSI DARURAT MEDIS
+  year: 2024
+  role: member
+  grant: internal_hibah
+- title: PENGARUH BIOFUEL DAN GEOMETRI NOZEL TERHADAP ATOMISASI INJEKTOR PADA MESIN KAPAL IKAN
+  year: 2024
+  role: member
+  grant: internal_hibah
+- title: Analisa pengkabutan bahan bakar minyak sawit murni pada mesin diesel kapal nelayan tradisioanal
+  year: 2024
+  role: member
+  grant: national_competitive
+- title: 'Pengembangan Model Deep Learning untuk Mendeteksi Serangan Pemalsuan Suara: Urgensi Keamanan Data Suara dalam Konteks Bahasa Indonesia'
+  year: 2024
+  role: lead
+  grant: national_competitive
+engagement:
+- title: RANCANG BANGUN ALAT PAKAN IKAN OTOMATIS BERBASIS IOT SEBAGAI SOLUSI INOVASI SOSIAL DI SEKTOR PERIKANAN
+  year: 2026
+  role: lead
+- title: PEMBERDAYAAN EKONOMI MASYARAKAT MELALUI INOVASI PRODUK LILIN AROMATERAPI BERBASIS MINYAK JELANTAH DAN PENGUATAN MANAJEMEN USAHA DIGITAL DI PERUMAHAN ATLANTIC VILLAGE RT.63
+  year: 2026
+  role: member
+- title: OPTIMALISASI USAHA OLAHAN SINGKONG MELALUI BRANDING SERTA PEMBUATAN APLIKASI PREDIKSI CUACA DAN PENCATATAN BAGI WARGA RT. 15 KM 11 KARANG JOANG
+  year: 2025
+  role: lead
+- title: UPAYA PENINGKATAN FASILITAS DAN SUMBER DAYA MANUSIA DI RT 36 KELURAHAN KARANG JOANG GUNA MENDORONG INDONESIA EMAS 2045
+  year: 2024
+  role: lead
+publications:
+- title: Ambulance Siren Audio Classification Using Convolutional Neural Network for Medical Emergency Detection
+  year: 2026
+  indexes:
+  - Google Scholar
+  - OpenAlex
+  venue: Prisma Sains Jurnal Pengkajian Ilmu dan Pembelajaran Matematika dan IPA IKIP Mataram
+  doi: https://doi.org/10.33394/j-ps.v14i2.20099
+- title: Automatic identification of herbal medicines using deep learning on leaf images
+  year: 2026
+  indexes:
+  - Scopus
+  - Google Scholar
+  - OpenAlex
+  venue: International Journal of Advances in Intelligent Informatics
+  rank: Q2
+  doi: https://doi.org/10.26555/ijain.v12i2.2024
+- title: Robust Voice Anti-Spoofing for Indonesian Datasets Using Spectro-Temporal Graph Attention Networks
+  year: 2026
+  indexes:
+  - OpenAlex
+  venue: Buletin Poltanesa
+  doi: https://doi.org/10.51967/tanesa.v27i1.3841
+- title: SPEAKER - INVARIANT CONTRASTIVE LEARNING IN NON PARALLEL GAN- BASED VOICE CONVERSION
+  year: 2026
+  indexes:
+  - Google Scholar
+  - OpenAlex
+  venue: IEICE Transactions on Information and Systems
+  doi: https://doi.org/10.1587/transinf.2026edl8045
+- title: A Hybrid Attention Mechanism to Improve Tacotron 2 Performance for Indonesian Text-to-Speech Synthesis
+  year: 2025
+  indexes:
+  - Scopus
+  - Google Scholar
+  - OpenAlex
+  venue: Asia-Pacific Signal and Information Processing Association Annual Summit and Conference (APSIPA ASC)
+  doi: https://doi.org/10.1109/apsipaasc65261.2025.11249124
+- title: 'Adversarial Learning for Duration Prediction in Indonesian Text-to-Speech: Modification to Stochastic and Deterministic Predictors'
+  year: 2025
+  indexes:
+  - Scopus
+  - Google Scholar
+  - OpenAlex
+  venue: Asia-Pacific Signal and Information Processing Association Annual Summit and Conference (APSIPA ASC)
+  doi: https://doi.org/10.1109/apsipaasc65261.2025.11249180
+- title: 'CSA-VC: Contrastive Learning With Selective Attention in Non-Parallel Voice Conversion'
+  year: 2025
+  indexes:
+  - Scopus
+  - Google Scholar
+  - OpenAlex
+  venue: IEEE Transactions on Audio Speech and Language Processing
+  doi: https://doi.org/10.1109/taslpro.2025.3542288
+- title: Engineering Chemistry Vol. 9
+  year: 2025
+  indexes:
+  - OpenAlex
+  venue: Trans Tech Publications Ltd. eBooks
+  doi: https://doi.org/10.4028/b-wmq0gj
+- title: Engineering Innovations Vol. 13
+  year: 2025
+  indexes:
+  - OpenAlex
+  venue: Trans Tech Publications Ltd. eBooks
+  doi: https://doi.org/10.4028/b-k6xl3f
+- title: Evolution of the Intellectual Property Information System at the Kalimantan Institute of Technology Using the Waterfall Method and Design Thinking
+  year: 2025
+  indexes:
+  - SINTA
+  - Google Scholar
+  - OpenAlex
+  venue: Sebatik
+  rank: S4
+  doi: https://doi.org/10.46984/sebatik.v29i2.2681
+- title: PURE PALM OIL SPRAY CHARACTERISTICS OF DIESEL FUEL INJECTOR
+  year: 2025
+  indexes:
+  - SINTA
+  - Google Scholar
+  rank: S2
+- title: 'Advancing Voice Anti-Spoofing Systems: Self-Supervised Learning and Indonesian Dataset Integration for Enhanced Generalization'
+  year: 2024
+  indexes:
+  - SINTA
+  - Google Scholar
+  - OpenAlex
+  venue: Brilliance Research of Artificial Intelligence
+  rank: S3
+  doi: https://doi.org/10.47709/brilliance.v4i2.5182
+- title: Applied Mechanics, Mechatronics, Power Electronics and Infrastructure Engineering
+  year: 2024
+  indexes:
+  - Google Scholar
+  - OpenAlex
+  venue: Trans Tech Publications Ltd. eBooks
+  doi: https://doi.org/10.4028/b-dmvx0l
+- title: Coatings, Functional and Structural Materials and Materials for Energy Conversion and Storage
+  year: 2024
+  indexes:
+  - Google Scholar
+  - OpenAlex
+  venue: Trans Tech Publications Ltd. eBooks
+  doi: https://doi.org/10.4028/b-v0mzqo
+- title: Enhanced Detection of Illegally Parked Vehicles Using YOLO and Good Feature to Track Methods
+  year: 2024
+  indexes:
+  - Scopus
+  - Google Scholar
+  - OpenAlex
+  venue: Asia-Pacific Signal and Information Processing Association Annual Summit and Conference (APSIPA ASC)
+  doi: https://doi.org/10.1109/apsipaasc63619.2025.10849019
+- title: 'EVA-ASCA: Enhancing Voice Anti-Spoofing through Attention-based Similarity Weights and Contrastive Negative Attractors'
+  year: 2024
+  indexes:
+  - Scopus
+  - Google Scholar
+- title: Evaluating K-Means and DBSCAN Clustering Methods for Optical Distribution Points in the Balikpapan Telecommunication Area
+  year: 2024
+  indexes:
+  - OpenAlex
+  doi: https://doi.org/10.5220/0013572200004605
+- title: Expert System for Diagnosing Plant-disturbing Organisms on Rice Plants Using the Euclidean Probability Method and Bayes Theorem with Forward Chaining Inference Technique
+  year: 2024
+  indexes:
+  - SINTA
+  - Google Scholar
+  rank: S4
+- title: Pembelajaran Berbasis Teknologi dalam Meningkatkan Kemampuan dan Minat Belajar Anak Desa Sei Wain
+  year: 2024
+  indexes:
+  - SINTA
+  - Google Scholar
+  - OpenAlex
+  venue: Ininnawa Jurnal Pengabdian Masyarakat
+  rank: S4
+  doi: https://doi.org/10.26858/ininnawa.v2i2.4448
+- title: Structural and Building Materials, and Applied Chemistry
+  year: 2024
+  indexes:
+  - OpenAlex
+  venue: Trans Tech Publications Ltd. eBooks
+  doi: https://doi.org/10.4028/b-0jhxln
+books:
+- title: Kecerdasan buatan
+  year: 2026
+- title: 'Logika Digital & Algoritma Dunia Nyata: Menyelami Inti Ilmu Komputer'
+  year: 2025
+undated_ip:
+- title: Sistem Penilaian Esai Otomatis Berbasis Kecerdasan Buatan (Automated Essay Grading System)
+- title: Alat Peraga Injector Tester Berbasis Arduino Uno dengan Sensor Tekanan Wisner WPT-83G
+- title: KECERDASAN BUATAN
+- title: 'Aplikasi Mobile LangitTani: Solusi Terintegrasi untuk Pemantauan Cuaca, Pencatatan Aktivitas, dan Manajemen Penjualan Petani'
+- title: 'Logika Digital & Algoritma Dunia Nyata: Menyelami Inti Ilmu Komputer'
+- title: Purwarupa Deteksi Dini Perilaku Anomali (CELINGUK) Menggunakan Analisis Pose Tubuh
+- title: Aplikasi Sistem Informasi Geografis Titik Optical Distribution Pada Wilayah Telekomunikasi Balikpapan Berbasis Perangkat Bergerak
+- title: Metode Deteksi Objek Untuk Parkir Ilegal Menggunakan You Only Look Once Dan Optical Flow
+- title: 'RobotalkEDU: Aplikasi Pembelajaran Hybrid Perangkat Bergerak Berbasis Teknologi OpenAI'
+- title: Perangkat Lunak SmartGURU
