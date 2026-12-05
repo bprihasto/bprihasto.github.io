@@ -8,7 +8,14 @@
     menu.addEventListener('click', function () {
       menu.setAttribute('aria-expanded', String(menu.getAttribute('aria-expanded') !== 'true'));
     });
-    menu.closest('.academic-header').addEventListener('keydown', function (event) {
+    var header = menu.closest('.academic-header');
+    if ('ResizeObserver' in window) {
+      var headerObserver = new ResizeObserver(function () {
+        document.documentElement.style.setProperty('--academic-header-height', header.offsetHeight + 'px');
+      });
+      headerObserver.observe(header);
+    }
+    header.addEventListener('keydown', function (event) {
       if (event.key !== 'Escape' || !menu.offsetWidth || menu.getAttribute('aria-expanded') !== 'true') return;
       menu.setAttribute('aria-expanded', 'false');
       menu.focus();
