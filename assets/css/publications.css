@@ -1,0 +1,13 @@
+.pub-sections, .pub-filter { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem .75rem; }
+.pub-sections a { display:inline-flex; align-items:center; min-height:2.75rem; padding:.25rem .7rem; border:1px solid var(--line); border-radius:.4rem; background:var(--tint); font-weight:650; }
+.pub-filter { margin-block:.75rem 1rem; }
+.pub-filter[hidden], .buildin-publications-list > li[hidden] { display:none !important; }
+.pub-filter label { color:var(--ink); margin:0; font-weight:650; }
+.pub-filter select { margin:0; width:auto; min-height:2.75rem; padding:.35rem .55rem; background:var(--theme-surface,#fff); color:var(--ink); border:1px solid var(--theme-control-line,#718692); border-radius:.4rem; }
+.pub-filter-count { color:var(--muted); font-size:.95rem; }
+.pub-badge { display:inline-block; vertical-align:baseline; margin:.18rem .25rem; padding:.08rem .42rem; border-radius:.35rem; border:1px solid currentColor; font-size:.82rem; font-weight:700; white-space:nowrap; }
+.pub-badge--scopus { color:#763804; background:#fff0d9; }
+.pub-badge--sinta { color:#125448; background:#e0f6ef; }
+[data-theme="dark"] .pub-badge--scopus { color:#ffdfb4; background:#493019; }
+[data-theme="dark"] .pub-badge--sinta { color:#c1fae8; background:#153a34; }
+.buildin-publications-list > li { padding-block:.45rem .8rem; border-bottom:1px solid var(--line); }

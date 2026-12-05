@@ -1,7 +1,9 @@
-<ol class="tridarma-records buildin-publications-list">
+<ol class="tridarma-records buildin-publications-list"{% if include.list_id %} id="{{ include.list_id | escape }}"{% endif %}>
   {% for record in include.records %}
-  <li>
+  {% assign index_family = record.index | split: ' ' | first | downcase %}
+  <li{% if record.index %} data-index-family="{{ index_family | escape }}"{% endif %}>
     <span class="record-title">{{ record.title | escape }}</span>
+    {% if record.group == 'journal' and record.index %}<span class="pub-badge pub-badge--{{ index_family | escape }}">{{ record.index | escape }}</span>{% endif %}
     {% if record.authors or record.year or record.venue or record.volume %}
     <span class="record-meta">{{ record.authors | escape }}{% if record.year %}{% if record.authors %} · {% endif %}{{ record.year | escape }}{% endif %}{% if record.venue %}{% if record.authors or record.year %} · {% endif %}{{ record.venue | escape }}{% endif %}{% if record.volume %}{% if record.authors or record.year or record.venue %} · {% endif %}{{ record.volume | escape }}{% endif %}</span>
     {% endif %}
