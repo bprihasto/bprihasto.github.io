@@ -1,0 +1,12 @@
+<ol class="tridarma-records buildin-publications-list">
+  {% for record in include.records %}
+  <li>
+    <span class="record-title">{{ record.title | escape }}</span>
+    {% if record.authors or record.year or record.venue or record.volume %}
+    <span class="record-meta">{{ record.authors | escape }}{% if record.year %}{% if record.authors %} · {% endif %}{{ record.year | escape }}{% endif %}{% if record.venue %}{% if record.authors or record.year %} · {% endif %}{{ record.venue | escape }}{% endif %}{% if record.volume %}{% if record.authors or record.year or record.venue %} · {% endif %}{{ record.volume | escape }}{% endif %}</span>
+    {% endif %}
+    {% if record.identifier %}<span class="record-meta">{{ record.identifier | escape }}</span>{% endif %}
+    {% if record.unverified %}<strong class="record-meta buildin-publication-unverified">{% if include.lang == 'id' %}Status terbit belum terverifikasi.{% else %}Publication status not yet verified.{% endif %}</strong>{% endif %}
+  </li>
+  {% endfor %}
+</ol>
