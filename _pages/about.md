@@ -1,12 +1,12 @@
 ---
 permalink: /
 layout: academic-home
-title: "Laboratorium Kecerdasan Sinyal, Bahasa, dan Data"
-excerpt: "Signal, Language & Data Intelligence Lab — Bima Prihasto"
+title: "Laboratorium Kecerdasan Wicara, Bahasa, dan Data"
+excerpt: "Speech, Language & Data Intelligence Lab — Bima Prihasto"
 author_profile: true
 search_index: true
 seo_title: "Bima Prihasto, Ph.D. | SLD Lab"
-description: "Profil Bima Prihasto, Ph.D. dan SLD Lab di Institut Teknologi Kalimantan: riset pemrosesan wicara, NLP, deep learning, dan visi komputer."
+description: "Profil Bima Prihasto, Ph.D. dan Speech, Language & Data Intelligence Lab (SLD Lab) di Institut Teknologi Kalimantan: riset pemrosesan wicara, NLP, deep learning, dan visi komputer."
 ---
 
 
