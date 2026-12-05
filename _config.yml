@@ -122,7 +122,7 @@ author:
       tone: "scholar"
       url: "https://scholar.google.com/citations?user=AAhL8J8AAAAJ&hl=en"
     - label: "SINTA"
-      badge: "S"
+      image: "/assets/images/profiles/sinta.png"
       tone: "sinta"
       url: "https://sinta.kemdiktisaintek.go.id/authors/profile/6195531"
     - label: "GitHub"
