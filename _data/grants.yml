@@ -1,0 +1,91 @@
+- year: 2026
+  id: 'Pengujian injeksi bahan bakar biodiesel pada kapal nelayan tradisional'
+  en: 'Testing biodiesel fuel injection on traditional fishing boats'
+  lead: Samsu Dlukha Nurcholik
+  scheme: PUFR
+  source: Internal
+  team: [Bima Prihasto, Devy Setiorini Saadiyah, I Made Ivan Wiyarta Cakra Sujana]
+- year: 2026
+  id: 'Rancang bangun model SKIM berbasis multi-head self-attention untuk speech separation multi-pembicara'
+  en: 'Design of a multi-head self-attention SKIM model for multi-speaker speech separation'
+  lead: Bima Prihasto
+  scheme: RKLN
+  source: Internal
+  team: [Ramadhan Paninggalih, Riki Herliansyah]
+- year: 2026
+  id: 'Pengembangan model anti-spoofing countermeasure untuk skenario bahasa Indonesia berbasis sumber daya terbatas guna meningkatkan keamanan otentikasi suara'
+  en: 'Development of an anti-spoofing model for low-resource Indonesian to improve voice authentication security'
+  lead: Bima Prihasto
+  scheme: PFR
+  source: BIMA
+  team: [Boby Mugi Pratama, Mifta Nur Farid]
+- year: 2025
+  id: 'Analisa kecepatan pengkabutan bahan bakar biodiesel pada mesin kapal ikan dengan visi komputer'
+  en: 'Computer vision analysis of biodiesel fuel spray velocity in fishing boat engines'
+  lead: Samsu Dlukha Nurcholik
+  scheme: RKLN
+  source: Internal
+  team: [Bima Prihasto, Devy Setiorini Saadiyah]
+- year: 2025
+  id: 'Deteksi dini perilaku anomali menggunakan kombinasi analisis pose tubuh dan teknologi pengenalan wajah berbasis kecerdasan buatan'
+  en: 'Early detection of anomalous behavior using body pose analysis and AI-based facial recognition'
+  lead: Bowo Nugroho
+  scheme: RPI
+  source: Internal
+  team: [Bima Prihasto, Aninditya Anggari Nuryono]
+- year: 2024
+  id: 'Sistem transportasi cerdas dengan teknologi on-board dan deep learning'
+  en: 'Intelligent transportation system using on-board technology and deep learning'
+  lead: Bima Prihasto
+  scheme: RKDN
+  source: Internal
+  team: [Boby Mugi Pratama]
+- year: 2024
+  id: 'Klasifikasi audio sirine ambulans menggunakan convolutional neural network untuk deteksi darurat medis'
+  en: 'Ambulance siren audio classification using a convolutional neural network for medical emergency detection'
+  lead: Ramadhan Paninggalih
+  scheme: RKDN
+  source: Internal
+  team: [Bima Prihasto, Maryo Inri Pratama]
+- year: 2024
+  id: 'Pengaruh biofuel dan geometri nozel terhadap atomisasi injektor pada mesin kapal ikan'
+  en: 'Effects of biofuel and nozzle geometry on injector atomization in fishing boat engines'
+  lead: Samsu Dlukha Nurcholik
+  scheme: RKLN
+  source: Internal
+  team: [Bima Prihasto, Suardi]
+- year: 2024
+  id: 'Analisa pengkabutan bahan bakar minyak sawit murni pada mesin diesel kapal nelayan tradisional'
+  en: 'Analysis of pure palm oil fuel atomization in traditional fishing boat diesel engines'
+  lead: Samsu Dlukha Nurcholik
+  scheme: PDP / Dosen Pemula
+  source: BIMA
+  team: [Bima Prihasto, "Devy Setiorini Sa'adiyah"]
+- year: 2024
+  id: 'Pengembangan model deep learning untuk mendeteksi serangan pemalsuan suara: Urgensi keamanan data suara dalam konteks bahasa Indonesia'
+  en: 'Development of a deep learning model to detect voice spoofing attacks: The urgency of voice data security in Indonesian'
+  lead: Bima Prihasto
+  scheme: PDP / Dosen Pemula
+  source: BIMA
+  team: [Mifta Nur Farid]
+- year: 2023
+  id: 'Robot Talk-Edu: Membangun aplikasi perangkat bergerak untuk menerapkan model pembelajaran hybrid guna meningkatkan hasil belajar siswa dengan kebutuhan khusus menggunakan teknologi DALL-E dan chatbot pada pendidikan inklusif di sekolah dasar'
+  en: 'Robot Talk-Edu: A mobile app using DALL-E and chatbots to support hybrid learning and improve outcomes for students with special needs in inclusive primary education'
+  lead: Ariyadi
+  scheme: PPI
+  source: Internal
+  team: [Bima Prihasto]
+- year: 2021
+  id: 'Real-time voice cloning dengan menggunakan long short-term memory untuk penderita penyakit stroke dengan gejala kesulitan berbicara'
+  en: 'Real-time voice cloning using long short-term memory for stroke survivors with speech difficulties'
+  lead: Bima Prihasto
+  scheme: PSU
+  source: Internal
+  team: []
+- year: 2020
+  id: 'Optimasi speech synthesis menggunakan gated recurrent network dan generative adversarial network untuk penggunaan bahasa Indonesia berbasis web'
+  en: 'Optimization of web-based Indonesian speech synthesis using a gated recurrent network and a generative adversarial network'
+  lead: Bima Prihasto
+  scheme: PPI
+  source: Internal
+  team: []
