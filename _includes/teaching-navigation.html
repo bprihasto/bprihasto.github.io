@@ -1,0 +1,77 @@
+{% assign levels = page.url | split: '/' %}
+{% assign depth = levels | size %}
+{% assign teaching_pages = site.pages | where: 'layout', 'teaching-cards' | sort: 'url' %}
+{% assign current_group = page.url %}
+{% if depth == 5 %}
+  {% capture current_group %}/teaching/{{ levels[2] }}/{{ levels[3] }}/{% endcapture %}
+{% endif %}
+{% assign group_depth = current_group | split: '/' | size %}
+{% assign children_depth = group_depth | plus: 1 %}
+{% assign group_length = current_group | size %}
+{% assign children = teaching_pages %}
+{% if group_depth == 2 %}
+  {% capture ordered_terms %}
+    {%- for term in teaching_pages -%}
+      {%- assign parts = term.url | split: '/' -%}
+      {%- if parts.size == 3 -%}
+        {%- assign key = parts[2] | split: '-' -%}
+        {{- key[1] -}}{{- key[0] -}}|{{- term.url -}};
+      {%- endif -%}
+    {%- endfor -%}
+  {% endcapture %}
+  {% assign term_rows = ordered_terms | strip | split: ';' | sort | reverse %}
+  {% assign children = '' | split: ',' %}
+  {% for term_row in term_rows %}
+    {% assign term_key = term_row | split: '|' | last %}
+    {% assign item = teaching_pages | where: 'url', term_key %}
+    {% assign children = children | concat: item %}
+  {% endfor %}
+{% endif %}
+{% assign count = 0 %}
+{% capture child_links %}
+  {% for entry in children %}
+    {% assign url_depth = entry.url | split: '/' | size %}
+    {% assign prefix = entry.url | slice: 0, group_length %}
+    {% if prefix == current_group and url_depth == children_depth %}
+      {% assign count = count | plus: 1 %}
+      {% assign label_id = entry.seo_title | remove: ' | SLD Lab' | default: entry.title %}
+      {% assign label_en = entry.title %}
+      {% if children_depth == 5 %}
+        {% assign n = entry.url | split: '/' | last | remove: 'pertemuan-' %}
+        {% assign label_id = n | prepend: 'Pertemuan ' %}
+        {% assign label_en = n | prepend: 'Session ' %}
+        {% unless entry.title == label_en %}
+          {% assign label_id = entry.title | prepend: ' · ' | prepend: label_id %}
+          {% assign label_en = entry.title | prepend: ' · ' | prepend: label_en %}
+        {% endunless %}
+      {% endif %}
+      <li><a href="{{ entry.url | relative_url }}"{% if page.url == entry.url %} aria-current="page"{% endif %}>{% include bilingual-inline.html id=label_id en=label_en %}</a></li>
+    {% endif %}
+  {% endfor %}
+{% endcapture %}
+<nav class="teach-side-nav" aria-labelledby="teach-side-nav-title">
+  <h2 id="teach-side-nav-title">{% include bilingual-inline.html id='Navigasi Pengajaran' en='Teaching navigation' %}</h2>
+  {% if depth > 2 %}
+  <ul class="teach-side-parents">
+    <li><a href="{{ '/teaching/' | relative_url }}">{% include bilingual-inline.html id='Semua semester' en='All semesters' %}</a></li>
+    {% if depth > 3 %}
+      {% capture term_url %}/teaching/{{ levels[2] }}/{% endcapture %}
+      {% assign term_page = teaching_pages | where: 'url', term_url | first %}
+      {% if term_page %}
+      {% assign term_id = term_page.seo_title | remove: ' | SLD Lab' %}
+      <li><a href="{{ term_url | relative_url }}">{% include bilingual-inline.html id=term_id en=term_page.title %}</a></li>
+      {% endif %}
+    {% endif %}
+    {% if depth == 5 %}
+      {% assign course = teaching_pages | where: 'url', current_group | first %}
+      {% if course %}
+      {% assign course_id = course.seo_title | remove: ' | SLD Lab' %}
+      <li><a href="{{ current_group | relative_url }}">{% include bilingual-inline.html id=course_id en=course.title %}</a></li>
+      {% endif %}
+    {% endif %}
+  </ul>
+  {% endif %}
+  {% if count > 0 %}
+    <ul class="teach-side-list">{{ child_links }}</ul>
+  {% endif %}
+</nav>
