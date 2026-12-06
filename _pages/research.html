@@ -1,5 +1,6 @@
 ---
 layout: archive
+archive_class: research-directory
 title: "Penelitian / Research"
 title_id: "Penelitian"
 title_en: "Research"
@@ -9,11 +10,23 @@ search_index: true
 seo_title: "Penelitian SLD Lab | Bima Prihasto"
 description: "Fokus penelitian SLD Lab: sintesis dan konversi suara, NLP, keamanan suara, dan AI terapan untuk kebutuhan daerah."
 ---
-{% include research-areas.html %}
-<div class="tridarma-related">
-<section lang="id"><p>Lihat <a href="{{ '/portfolio/' | relative_url }}">proyek hibah</a> dan <a href="{{ '/bimbingan-penelitian/' | relative_url }}">informasi bimbingan penelitian</a>.</p></section>
-<section lang="en"><p>See <a href="{{ '/portfolio/' | relative_url }}">grant-funded projects</a> and <a href="{{ '/bimbingan-penelitian/' | relative_url }}">research supervision information</a>.</p></section>
+<div class="research-cover">
+  <p class="research-kicker">SLD Lab</p>
+  <p class="research-lead">{% include bilingual-inline.html id="Teknologi wicara yang aman untuk bahasa dengan data terbatas" en="Safe speech technology for languages with limited data" %}</p>
+  <p>{% include bilingual-inline.html id="Kami meneliti bahasa Indonesia, ragam campur kode, dan bahasa daerah—dari pemodelan wicara dan bahasa hingga evaluasi keamanan dan penerapan." en="We study Indonesian, code-switching, and regional languages through speech and language modeling, security evaluation, and applied research." %}</p>
+  <div class="research-jump">
+    <a href="#research-areas">{% include bilingual-inline.html id="Jelajahi klaster riset" en="Explore research clusters" %} <span aria-hidden="true">↓</span></a>
+    <a href="#research-roadmap">{% include bilingual-inline.html id="Lihat peta jalan 2027–2031" en="View the 2027–2031 roadmap" %} <span aria-hidden="true">↓</span></a>
+  </div>
+  <figure class="research-flow">
+    <figcaption>{% include bilingual-inline.html id="Alur riset: dari data ke penerapan" en="Research workflow: from data to application" %}</figcaption>
+    <ol role="list">
+      <li><div>{% include research-icon.html kind="data" %}</div><span class="research-flow-label">{% include bilingual-inline.html id="Data wicara dan teks" en="Speech and text data" %}</span></li>
+      <li><div>{% include research-icon.html kind="K1" %}</div><span class="research-flow-label">{% include bilingual-inline.html id="Pemodelan" en="Modeling" %}</span></li>
+      <li><div>{% include research-icon.html kind="K3" %}</div><span class="research-flow-label">{% include bilingual-inline.html id="Uji kinerja dan keamanan" en="Performance and safety tests" %}</span></li>
+      <li><div>{% include research-icon.html kind="K4" %}</div><span class="research-flow-label">{% include bilingual-inline.html id="Penerapan" en="Application" %}</span></li>
+    </ol>
+  </figure>
 </div>
-<div class="tridarma-details">
-{% include tridarma-records.html categories="research" %}
-</div>
+{% include research-areas.html illustrated=true %}
+{% include research-roadmap.html %}

@@ -15,7 +15,7 @@ layout: default
 <main id="main" class="academic-layout" tabindex="-1">
   {% include sidebar.html %}
 
-  <div class="archive">
+  <div class="archive{% if page.archive_class %} {{ page.archive_class | escape }}{% endif %}">
     {% unless page.header.overlay_color or page.header.overlay_image %}
       <h1 class="page__title">{% if page.title_id and page.title_en %}<span data-i18n="id" lang="id">{{ page.title_id | escape }}</span><span class="i18n-separator" aria-hidden="true"> / </span><span data-i18n="en" lang="en">{{ page.title_en | escape }}</span>{% else %}{{ page.title }}{% endif %}</h1>
     {% endunless %}

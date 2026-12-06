@@ -1,0 +1,19 @@
+<section class="research-section" aria-labelledby="research-roadmap">
+  <div class="research-section-heading">
+    <h2 id="research-roadmap">{% include bilingual-inline.html id="Peta jalan penelitian" en="Research roadmap" %} 2027–2031</h2>
+    <span class="research-status">{% include bilingual-inline.html id="Rancangan" en="Proposed" %}</span>
+  </div>
+  <p>{% include bilingual-inline.html id="Sasaran dan luaran di bawah adalah rencana, bukan capaian. Pelaksanaannya bergantung pada kesiapan data, sumber daya, dan mitra." en="The milestones and outputs below are proposed, not completed. Delivery depends on data readiness, resources, and partners." %}</p>
+  <ol class="research-timeline" role="list">
+    {% for milestone in site.data.sld_research_roadmap %}
+    <li>
+      <span class="research-year">{{ milestone.year }}</span>
+      <article class="research-milestone">
+        <h3>{% include bilingual-inline.html id=milestone.title.id en=milestone.title.en %}</h3>
+        <p>{% include bilingual-inline.html id=milestone.focus.id en=milestone.focus.en %}</p>
+        <p class="research-output"><strong>{% include bilingual-inline.html id="Target luaran:" en="Target output:" %}</strong> {% include bilingual-inline.html id=milestone.output.id en=milestone.output.en %}</p>
+      </article>
+    </li>
+    {% endfor %}
+  </ol>
+</section>

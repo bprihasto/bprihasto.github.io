@@ -3,6 +3,14 @@ main:
     title_id: "Beranda"
     title_en: "Home"
     url: /
+  - title: "Anggota / Members"
+    title_id: "Anggota"
+    title_en: "Members"
+    url: /members/
+  - title: "Penelitian / Research"
+    title_id: "Penelitian"
+    title_en: "Research"
+    url: /research/
   - title: "Publikasi / Publications"
     title_id: "Publikasi"
     title_en: "Publications"
@@ -11,11 +19,19 @@ main:
     title_id: "Pengajaran"
     title_en: "Teaching"
     url: /teaching/
-  - title: "Penelitian / Research"
-    title_id: "Penelitian"
-    title_en: "Research"
-    url: /research/
-  - title: "Proyek / Projects"
-    title_id: "Proyek"
-    title_en: "Projects"
-    url: /portfolio/
+  - title: "Hibah / Grants"
+    title_id: "Hibah"
+    title_en: "Grants"
+    url: /grants/
+  - title: "Demo / Demo"
+    title_id: "Demo"
+    title_en: "Demo"
+    url: /demo/
+  - title: "Berita / News"
+    title_id: "Berita"
+    title_en: "News"
+    url: /news/
+  - title: "Tentang / About"
+    title_id: "Tentang"
+    title_en: "About"
+    url: /about/

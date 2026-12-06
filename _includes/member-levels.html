@@ -1,0 +1,20 @@
+{% for level in include.levels %}
+  {% assign level_members = include.roster | where: 'level', level | sort_natural: 'name' %}
+  {% assign group_id = 'members-' | append: include.status | append: '-' | append: level | downcase %}
+  <section id="{{ group_id }}" aria-labelledby="{{ group_id }}-title">
+    <h3 id="{{ group_id }}-title">
+      {% if level == 'S1' %}{% include bilingual-inline.html id="Sarjana (S1)" en="Undergraduate (S1)" %}{% else %}{% include bilingual-inline.html id="Magister (S2)" en="Master’s (S2)" %}{% endif %} · {{ level_members.size }}
+    </h3>
+    {% if level_members.size == 0 %}
+      <p>{% include bilingual-inline.html id="Belum ada profil yang ditampilkan." en="No profiles are listed yet." %}</p>
+    {% elsif include.status == 'alumni' %}
+      {% assign cohorts = level_members | group_by: 'semhas_year' | sort: 'name' | reverse %}
+      {% for cohort in cohorts %}
+        <h4>{% if cohort.name == '' %}{% include bilingual-inline.html id="Tahun belum tercatat" en="Year not recorded" %}{% else %}{% include bilingual-inline.html id="Tahun" en="Year" %} {{ cohort.name | escape }}{% endif %}</h4>
+        {% include member-cards.html members=cohort.items %}
+      {% endfor %}
+    {% else %}
+      {% include member-cards.html members=level_members %}
+    {% endif %}
+  </section>
+{% endfor %}
