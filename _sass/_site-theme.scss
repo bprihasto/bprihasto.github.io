@@ -29,15 +29,63 @@
   cursor: pointer;
 }
 
+.theme-switcher__icon { display: none; }
+
 @media (max-width: 59.999em) {
-  .academic-menu-toggle:not([hidden])[aria-expanded="false"] ~ .theme-switcher { display: none; }
-  .theme-switcher {
-    grid-column: 1 / -1;
-    grid-row: 3;
-    justify-content: space-between;
-    padding-block: .45rem .15rem;
-    border-top: 1px solid var(--line);
+  .academic-header__inner:has(.theme-switcher:not([hidden])) {
+    grid-template-columns: minmax(0, 1fr) repeat(3, auto);
+    column-gap: .4rem;
   }
+  .academic-brand { white-space: nowrap; }
+  .theme-switcher {
+    grid-column: 4;
+    grid-row: 1;
+    position: relative;
+    justify-content: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    box-shadow: inset 0 0 0 1px var(--line);
+    border-radius: .5rem;
+    color: var(--link);
+  }
+  .theme-switcher label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .theme-switcher__icon { width: 1.15rem; height: 1.15rem; pointer-events: none; }
+  :root:not([data-theme="dark"]) .theme-switcher__icon--light,
+  :root[data-theme="dark"] .theme-switcher__icon--dark { display: block; }
+  .theme-switcher select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    opacity: 0;
+  }
+  .theme-switcher:has(select:focus-visible) {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+}
+@media (max-width: 25em) {
+  .academic-header__inner:has(.theme-switcher:not([hidden])) { column-gap: .3rem; padding-inline: .65rem; }
+  .academic-brand { font-size: 1.125rem; }
+  .academic-menu-toggle:not([hidden]) { gap: .25rem; padding-inline: .4rem; }
+  .academic-header__nav { margin-inline: -.65rem; padding-inline: .65rem; }
+}
+@media (max-width: 23.5em) {
+  .academic-header__inner:has(.theme-switcher:not([hidden])) { column-gap: .25rem; padding-inline: .55rem; }
+  .academic-header__nav { margin-inline: -.55rem; padding-inline: .55rem; }
+  .academic-brand { font-size: 1.05rem; gap: .25rem; }
+  .academic-brand__logo { width: 1.125rem; height: 1.125rem; }
+  .language-switcher { padding: 0; gap: 0; }
+  .academic-menu-toggle__icon { display: none; }
 }
 @media (min-width: 60em) {
   .academic-header__inner:has(.theme-switcher:not([hidden])) { grid-template-columns: minmax(0, 1fr) auto auto; }

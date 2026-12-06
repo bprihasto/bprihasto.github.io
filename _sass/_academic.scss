@@ -95,6 +95,13 @@ html { scroll-padding-block-start: calc(var(--academic-header-height, 7rem) + .5
   line-height: 1.25;
   letter-spacing: -.025em;
   text-decoration: none;
+  gap: .35rem;
+}
+.academic-brand__logo {
+  display: block;
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
 }
 .academic-header__nav { min-width: 0; }
 .academic-nav {

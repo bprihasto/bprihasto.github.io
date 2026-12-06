@@ -1,8 +1,11 @@
 {% include base_path %}
 <header class="academic-header">
   <div class="academic-header__inner">
-    <a class="academic-brand" href="{{ base_path }}/">{{ site.data.sld_lab.short | default: site.name | escape }}</a>
-    <button class="academic-menu-toggle" type="button" aria-controls="academic-main-nav academic-theme" aria-expanded="false" hidden>
+    <a class="academic-brand" href="{{ base_path }}/">
+      <img class="academic-brand__logo" src="{{ '/images/sld-lab-favicon-transparent.png' | relative_url }}" alt="" width="24" height="24">
+      <span>{{ site.data.sld_lab.short | default: site.name | escape }}</span>
+    </a>
+    <button class="academic-menu-toggle" type="button" aria-controls="academic-main-nav" aria-expanded="false" hidden>
       <span class="academic-menu-toggle__icon" aria-hidden="true"></span><span>Menu</span>
     </button>
     <nav id="academic-main-nav" class="academic-header__nav" aria-label="Navigasi utama / Main navigation">
@@ -19,6 +22,8 @@
     </div>
     <div id="academic-theme" class="theme-switcher" hidden>
       <label for="site-theme"><span data-i18n="id" lang="id">Tema</span><span class="i18n-separator" aria-hidden="true"> / </span><span data-i18n="en" lang="en">Theme</span></label>
+      <svg class="theme-switcher__icon theme-switcher__icon--light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42"/></svg>
+      <svg class="theme-switcher__icon theme-switcher__icon--dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 14.2A8.8 8.8 0 0 1 9.8 3.5a8.8 8.8 0 1 0 10.7 10.7Z"/></svg>
       <select id="site-theme">
         <option value="light" data-id="Terang" data-en="Light">Terang</option>
         <option value="dark" data-id="Gelap" data-en="Dark">Gelap</option>
