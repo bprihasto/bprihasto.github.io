@@ -7,3 +7,11 @@ permalink: /news/
 author_profile: false
 search_index: false
 ---
+<link rel="stylesheet" href="{{ '/assets/css/research-openings.css' | relative_url }}">
+{% assign openings = site.data.research_openings | where: 'active', true %}
+{% if openings.size > 0 %}
+<div class="research-openings">
+  {% include research-openings.html locale='id' openings=openings %}
+  {% include research-openings.html locale='en' openings=openings %}
+</div>
+{% endif %}

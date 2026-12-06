@@ -1,0 +1,34 @@
+# Add one entry per opening with a unique slug, active flag, and matching ID/EN fields.
+# Set active: false when an opening closes. Optional email overrides site.author.email.
+- slug: banjar-machine-translation
+  active: true
+  id:
+    field: Pemrosesan Bahasa Alami
+    title: Penerjemahan Mesin Bahasa Banjar pada Teks dengan Gangguan
+    summary: Bagaimana kualitas terjemahan berubah ketika teks sumber mengandung salah ketik, singkatan, atau variasi ejaan?
+    tasks:
+      - Bandingkan hasil model pada teks bersih dan teks dengan gangguan.
+      - Analisis kesalahan dan uji cara agar model lebih tahan terhadap gangguan teks.
+  en:
+    field: Natural Language Processing
+    title: Banjar Machine Translation on Noisy Text
+    summary: How does translation quality change when the source text contains typos, abbreviations, or spelling variants?
+    tasks:
+      - Compare model outputs on clean and noisy text.
+      - Analyze translation errors and test ways to improve robustness to text noise.
+- slug: indonesian-speech-separation
+  active: true
+  id:
+    field: Pemrosesan Wicara
+    title: Pemisahan Wicara Bahasa Indonesia
+    summary: Bagaimana model AI dapat memisahkan suara beberapa orang yang berbicara bersamaan dalam satu rekaman?
+    tasks:
+      - Kembangkan model yang menghasilkan audio terpisah untuk masing-masing pembicara.
+      - Uji seberapa jelas tiap suara terdengar setelah dipisahkan.
+  en:
+    field: Speech Processing
+    title: Indonesian Speech Separation
+    summary: How can an AI model separate speakers who talk at the same time in a single recording?
+    tasks:
+      - Develop a model that produces a separate audio track for each speaker.
+      - Evaluate how clearly each voice can be heard after separation.
