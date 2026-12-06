@@ -7,3 +7,13 @@ permalink: /grants/
 author_profile: false
 search_index: false
 ---
+<link rel="stylesheet" href="{{ '/assets/css/grants.css' | relative_url }}">
+<p>{% include bilingual-inline.html id="Hibah yang disetujui untuk kegiatan dengan Bima Prihasto sebagai ketua atau anggota tim." en="Approved grants for projects led by or involving Bima Prihasto." %}</p>
+<nav class="grant-sections" aria-labelledby="grant-nav-title">
+  <strong id="grant-nav-title">{% include bilingual-inline.html id="Lompat ke bagian:" en="Jump to section:" %}</strong>
+  <a href="#research-grants">{% include bilingual-inline.html id="Penelitian" en="Research" %} ({{ site.data.grants.size }})</a>
+  <a href="#community-grants">{% include bilingual-inline.html id="Pengabdian kepada Masyarakat" en="Community Engagement" %} ({{ site.data.community_grants.size }})</a>
+</nav>
+{% include grant-directory.html prefix="research-grants" grants=site.data.grants title_id="Hibah Penelitian" title_en="Research Grants" filter_source=true %}
+{% include grant-directory.html prefix="community-grants" grants=site.data.community_grants title_id="Hibah Pengabdian kepada Masyarakat" title_en="Community Engagement Grants" %}
+<script defer src="{{ '/assets/js/grants.js' | relative_url }}"></script>

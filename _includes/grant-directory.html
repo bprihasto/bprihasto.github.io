@@ -1,0 +1,39 @@
+{% assign groups = include.grants | group_by: 'year' | sort: 'name' | reverse %}
+<section class="grant-directory" id="{{ include.prefix }}" aria-labelledby="{{ include.prefix }}-heading">
+  <h2 id="{{ include.prefix }}-heading">{% include bilingual-inline.html id=include.title_id en=include.title_en %}</h2>
+  <div class="grant-controls" hidden>
+    <div><label for="{{ include.prefix }}-year">{% include bilingual-inline.html id="Tahun" en="Year" %}</label>
+      <select id="{{ include.prefix }}-year" data-grant-year>
+        <option value="" data-id="Semua tahun" data-en="All years">All years</option>
+        {% for group in groups %}<option value="{{ group.name }}">{{ group.name }}</option>{% endfor %}
+      </select>
+    </div>
+    {% if include.filter_source %}
+    <div><label for="{{ include.prefix }}-source">{% include bilingual-inline.html id="Sumber pendanaan" en="Funding source" %}</label>
+      <select id="{{ include.prefix }}-source" data-grant-source>
+        <option value="" data-id="Semua sumber" data-en="All sources">All sources</option>
+        <option value="Internal">Internal</option><option value="BIMA">BIMA</option>
+      </select>
+    </div>
+    {% endif %}
+  </div>
+  <p class="grant-count" role="status" aria-atomic="true"><strong data-grant-count>{{ include.grants.size }}</strong> {% include bilingual-inline.html id="hibah yang ditampilkan" en="grants shown" %}</p>
+  <p class="grant-empty" hidden>{% include bilingual-inline.html id="Tidak ada hibah yang cocok. Ubah pilihan filter." en="No grants match. Change the selected filters." %}</p>
+  {% for group in groups %}
+  <section class="grant-year" data-year="{{ group.name }}" aria-labelledby="{{ include.prefix }}-{{ group.name }}">
+    <h3 id="{{ include.prefix }}-{{ group.name }}">{{ group.name }}</h3>
+    <div class="grant-grid">
+      {% for grant in group.items %}
+      <article class="grant-card" data-source="{{ grant.source | escape }}">
+        <div class="grant-badges"><span>{{ grant.source | escape }}</span><span>{{ grant.scheme | escape }}</span></div>
+        <h4>{% include bilingual-inline.html id=grant.id en=grant.en %}</h4>
+        <p><strong>{% include bilingual-inline.html id="Ketua" en="Project lead" %}:</strong> {{ grant.lead | escape }}</p>
+        {% if grant.team.size > 0 %}
+        <p><strong>{% include bilingual-inline.html id="Anggota tim" en="Team members" %}:</strong> {{ grant.team | join: '; ' | escape }}</p>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+</section>
