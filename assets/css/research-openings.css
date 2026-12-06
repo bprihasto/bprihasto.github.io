@@ -1,0 +1,67 @@
+.research-openings {
+  --opening-accent: #14557c;
+  --opening-tint: #eaf5fc;
+  --opening-border: #8caabd;
+  --opening-action: #14557c;
+  --opening-action-text: #fff;
+}
+[data-theme="dark"] .research-openings {
+  --opening-accent: #b6e2fc;
+  --opening-tint: #213340;
+  --opening-border: #7195a9;
+  --opening-action: #b6e2fc;
+  --opening-action-text: #142c3d;
+}
+.research-openings [hidden] { display: none !important; }
+.research-openings__intro {
+  padding: clamp(1rem, 3vw, 1.65rem);
+  border: 1px solid var(--opening-border);
+  border-inline-start: .3rem solid var(--opening-accent);
+  border-radius: .75rem;
+  background: var(--opening-tint);
+}
+.research-openings__intro h2 { font-size: clamp(1.25rem, 3vw, 1.65rem); margin: 0 0 .4rem; }
+.research-openings__intro p, .research-opening p { margin: 0; line-height: 1.55; }
+.research-openings__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-block: 1rem; }
+.research-opening {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--opening-border);
+  border-radius: .75rem;
+  padding: clamp(.85rem, 2.5vw, 1.3rem);
+  font-size: .92rem;
+  overflow-wrap: anywhere;
+}
+.research-opening h3 { font-size: 1.16rem; line-height: 1.3; margin: .7rem 0 .55rem; }
+.research-opening h4 { font-size: .93rem; margin: 1rem 0 .3rem; }
+.research-opening ul { margin: 0 0 1.15rem; padding-inline-start: 1.2em; }
+.research-opening li + li { margin-top: .3rem; }
+.research-opening__badges { display: flex; flex-wrap: wrap; gap: .35rem; }
+.research-opening__badges span {
+  border: 1px solid var(--opening-border);
+  border-radius: 999px;
+  background: var(--opening-tint);
+  color: var(--opening-accent);
+  padding: .12rem .52rem;
+  font-size: .75rem;
+  font-weight: 650;
+}
+.research-opening__action { margin-top: auto; }
+.research-opening__action a,
+.research-opening__action a:visited {
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  min-height: 44px;
+  padding: .45rem .8rem;
+  border-radius: .45rem;
+  background: var(--opening-action);
+  color: var(--opening-action-text);
+  font-weight: 650;
+  text-decoration: none;
+}
+.research-opening__action a:hover { text-decoration: underline; }
+.research-opening__action a:focus-visible { outline: 2px solid var(--opening-accent); outline-offset: 3px; }
+.research-openings__note { font-size: .88rem; margin: .4rem 0; }
+@media (min-width: 52rem) { .research-openings__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

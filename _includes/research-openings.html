@@ -1,0 +1,44 @@
+{% assign locale = include.locale %}
+{% if locale == 'id' %}
+  {% assign heading = 'Kesempatan Riset untuk Mahasiswa' %}
+  {% assign intro = 'Pilih topik riset yang menarik bagi Anda di bidang teknologi bahasa dan wicara.' %}
+  {% assign status = 'Terbuka' %}
+  {% assign activity = 'Yang akan Anda kerjakan' %}
+  {% assign apply = 'Nyatakan minat lewat email' %}
+  {% assign instructions = 'Sertakan nama, program studi dan semester, topik pilihan, serta alasan singkat mengapa Anda tertarik.' %}
+  {% assign subject_prefix = 'Minat Riset SLD Lab' %}
+{% else %}
+  {% assign heading = 'Student Research Opportunities' %}
+  {% assign intro = 'Explore research topics in language and speech technology and choose one that interests you.' %}
+  {% assign status = 'Open' %}
+  {% assign activity = 'What you will work on' %}
+  {% assign apply = 'Email to express interest' %}
+  {% assign instructions = 'Include your name, degree program and semester, preferred topic, and a brief note on why it interests you.' %}
+  {% assign subject_prefix = 'SLD Lab Research Interest' %}
+{% endif %}
+<section lang="{{ locale }}" aria-labelledby="research-openings-{{ locale }}">
+  <div class="research-openings__intro">
+    <h2 id="research-openings-{{ locale }}">{{ heading }}</h2>
+    <p>{{ intro }}</p>
+  </div>
+  <div class="research-openings__grid">
+    {% for opening in include.openings %}
+    {% assign copy = opening[locale] %}
+    {% assign subject = subject_prefix | append: ' — ' | append: copy.title | uri_escape %}
+    <article class="research-opening" aria-labelledby="opening-{{ opening.slug | escape }}-{{ locale }}">
+      <div class="research-opening__badges"><span>{{ copy.field | escape }}</span><span>{{ status }}</span></div>
+      <h3 id="opening-{{ opening.slug | escape }}-{{ locale }}">{{ copy.title | escape }}</h3>
+      <p>{{ copy.summary | escape }}</p>
+      <h4>{{ activity }}</h4>
+      <ul>
+        {% for task in copy.tasks %}<li>{{ task | escape }}</li>{% endfor %}
+      </ul>
+      <div class="research-opening__action">
+        <a href="mailto:{{ opening.email | default: site.author.email | escape }}?subject={{ subject | escape }}" aria-label="{{ apply }}: {{ copy.title | escape }}">{{ apply }} <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  <p class="research-openings__note">{{ instructions }}</p>
+  <p class="research-openings__note">Bima Prihasto, Ph.D. · SLD Lab · Institut Teknologi Kalimantan</p>
+</section>
