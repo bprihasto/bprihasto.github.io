@@ -6,11 +6,16 @@
 .grant-controls select:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .grant-count { font-size: .9rem; }
 .grant-year { margin-block: 1.55rem; }
-.grant-year h2 { margin: 0 0 .65rem; }
+.grant-year h3 { margin: 0 0 .65rem; }
 .grant-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: .85rem; }
 .grant-card { border: 1px solid var(--sld-border, #81909b); border-radius: .65rem; padding: 1rem; min-width: 0; overflow-wrap: anywhere; }
-.grant-card h3 { margin: .55rem 0 .65rem; font-size: 1.04rem; line-height: 1.4; }
+.grant-card h4 { margin: .55rem 0 .65rem; font-size: 1.04rem; line-height: 1.4; }
 .grant-card p { margin: .2rem 0 0; font-size: .88rem; line-height: 1.5; }
 .grant-badges { display: flex; gap: .35rem; flex-wrap: wrap; }
 .grant-badges span { border: 1px solid currentColor; border-radius: 999px; padding: .08rem .54rem; font-size: .73rem; font-weight: 650; }
 @media (min-width: 52rem) { .grant-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.grant-sections { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem 1rem; margin-block: 1.15rem; }
+.grant-sections a { text-decoration: underline; text-underline-offset: .15em; }
+.grant-directory { scroll-margin-top: 7rem; }
+.grant-directory + .grant-directory { border-top: 1px solid var(--sld-border, #81909b); margin-top: 2rem; padding-top: .75rem; }

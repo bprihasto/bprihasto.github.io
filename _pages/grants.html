@@ -8,41 +8,12 @@ author_profile: false
 search_index: false
 ---
 <link rel="stylesheet" href="{{ '/assets/css/grants.css' | relative_url }}">
-{% assign groups = site.data.grants | group_by: 'year' | sort: 'name' | reverse %}
-<div class="grant-directory">
-  <p>{% include bilingual-inline.html id="Hibah penelitian yang disetujui untuk proyek dengan Bima Prihasto sebagai ketua atau anggota tim." en="Approved research grants for projects led by or involving Bima Prihasto." %}</p>
-  <div class="grant-controls" hidden>
-    <div><label for="grant-year">{% include bilingual-inline.html id="Tahun" en="Year" %}</label>
-      <select id="grant-year">
-        <option value="" data-id="Semua tahun" data-en="All years">All years</option>
-        {% for group in groups %}<option value="{{ group.name }}">{{ group.name }}</option>{% endfor %}
-      </select>
-    </div>
-    <div><label for="grant-source">{% include bilingual-inline.html id="Sumber pendanaan" en="Funding source" %}</label>
-      <select id="grant-source">
-        <option value="" data-id="Semua sumber" data-en="All sources">All sources</option>
-        <option value="Internal">Internal</option><option value="BIMA">BIMA</option>
-      </select>
-    </div>
-  </div>
-  <p class="grant-count" role="status" aria-atomic="true"><strong id="grant-count">{{ site.data.grants.size }}</strong> {% include bilingual-inline.html id="hibah yang ditampilkan" en="grants shown" %}</p>
-  <p class="grant-empty" hidden>{% include bilingual-inline.html id="Tidak ada hibah untuk kombinasi filter ini. Pilih tahun atau sumber lain." en="No grants match these filters. Choose another year or funding source." %}</p>
-  {% for group in groups %}
-  <section class="grant-year" data-year="{{ group.name }}" aria-labelledby="grants-{{ group.name }}">
-    <h2 id="grants-{{ group.name }}">{{ group.name }}</h2>
-    <div class="grant-grid">
-      {% for grant in group.items %}
-      <article class="grant-card" data-source="{{ grant.source | escape }}">
-        <div class="grant-badges"><span>{{ grant.source | escape }}</span><span>{{ grant.scheme | escape }}</span></div>
-        <h3>{% include bilingual-inline.html id=grant.id en=grant.en %}</h3>
-        <p><strong>{% include bilingual-inline.html id="Ketua" en="Project lead" %}:</strong> {{ grant.lead | escape }}</p>
-        {% if grant.team.size > 0 %}
-        <p><strong>{% include bilingual-inline.html id="Anggota tim" en="Team members" %}:</strong> {{ grant.team | join: '; ' | escape }}</p>
-        {% endif %}
-      </article>
-      {% endfor %}
-    </div>
-  </section>
-  {% endfor %}
-</div>
+<p>{% include bilingual-inline.html id="Hibah yang disetujui untuk kegiatan dengan Bima Prihasto sebagai ketua atau anggota tim." en="Approved grants for projects led by or involving Bima Prihasto." %}</p>
+<nav class="grant-sections" aria-labelledby="grant-nav-title">
+  <strong id="grant-nav-title">{% include bilingual-inline.html id="Lompat ke bagian:" en="Jump to section:" %}</strong>
+  <a href="#research-grants">{% include bilingual-inline.html id="Penelitian" en="Research" %} ({{ site.data.grants.size }})</a>
+  <a href="#community-grants">{% include bilingual-inline.html id="Pengabdian kepada Masyarakat" en="Community Engagement" %} ({{ site.data.community_grants.size }})</a>
+</nav>
+{% include grant-directory.html prefix="research-grants" grants=site.data.grants title_id="Hibah Penelitian" title_en="Research Grants" filter_source=true %}
+{% include grant-directory.html prefix="community-grants" grants=site.data.community_grants title_id="Hibah Pengabdian kepada Masyarakat" title_en="Community Engagement Grants" %}
 <script defer src="{{ '/assets/js/grants.js' | relative_url }}"></script>
