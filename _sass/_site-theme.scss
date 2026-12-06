@@ -79,7 +79,12 @@
   .academic-menu-toggle:not([hidden]) { gap: .25rem; padding-inline: .4rem; }
   .academic-header__nav { margin-inline: -.65rem; padding-inline: .65rem; }
 }
-@media (max-width: 22em) {
+@media (max-width: 23.5em) {
+  .academic-header__inner:has(.theme-switcher:not([hidden])) { column-gap: .25rem; padding-inline: .55rem; }
+  .academic-header__nav { margin-inline: -.55rem; padding-inline: .55rem; }
+  .academic-brand { font-size: 1.05rem; gap: .25rem; }
+  .academic-brand__logo { width: 1.125rem; height: 1.125rem; }
+  .language-switcher { padding: 0; gap: 0; }
   .academic-menu-toggle__icon { display: none; }
 }
 @media (min-width: 60em) {
