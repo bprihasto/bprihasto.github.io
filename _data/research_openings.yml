@@ -1,17 +1,17 @@
 # Add one entry per opening with a unique slug, active flag, and matching ID/EN fields.
 # Set active: false when an opening closes. Optional email overrides site.author.email.
-- slug: sundanese-machine-translation
+- slug: banjar-machine-translation
   active: true
   id:
     field: Pemrosesan Bahasa Alami
-    title: Penerjemahan Mesin Bahasa Sunda pada Teks dengan Gangguan
+    title: Penerjemahan Mesin Bahasa Banjar pada Teks dengan Gangguan
     summary: Bagaimana kualitas terjemahan berubah ketika teks sumber mengandung salah ketik, singkatan, atau variasi ejaan?
     tasks:
       - Bandingkan hasil model pada teks bersih dan teks dengan gangguan.
       - Analisis kesalahan dan uji cara agar model lebih tahan terhadap gangguan teks.
   en:
     field: Natural Language Processing
-    title: Sundanese Machine Translation on Noisy Text
+    title: Banjar Machine Translation on Noisy Text
     summary: How does translation quality change when the source text contains typos, abbreviations, or spelling variants?
     tasks:
       - Compare model outputs on clean and noisy text.
