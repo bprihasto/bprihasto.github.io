@@ -3,5 +3,11 @@ layout: default
 ---
 <link rel="stylesheet" href="{{ '/assets/css/teaching-cards.css' | relative_url }}">
 <main id="main" class="teach-wrap" tabindex="-1">
-  {{ content }}
+  <div class="teach-content">{{ content }}</div>
+  <aside class="teach-navigation" aria-labelledby="teach-side-nav-title">
+    {% include teaching-navigation.html %}
+  </aside>
+  <aside class="teach-profile" aria-label="Bima Prihasto">
+    {% include author-profile.html %}
+  </aside>
 </main>
