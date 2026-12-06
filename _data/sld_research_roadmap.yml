@@ -1,0 +1,20 @@
+- year: 2027
+  title: { id: Fondasi data dan tolok ukur, en: Data and benchmark foundations }
+  focus: { id: 'Tetapkan prioritas bahasa dan skenario penggunaan. Siapkan data wicara dan teks dengan izin yang sesuai, pedoman anotasi, serta model acuan awal.', en: 'Set language and use-case priorities. Prepare permissioned speech and text data, annotation guidelines, and initial baselines.' }
+  output: { id: 'Pedoman anotasi dan versi awal tolok ukur.', en: 'Annotation guidelines and an initial benchmark.' }
+- year: 2028
+  title: { id: Pemodelan wicara dan bahasa, en: Speech and language modeling }
+  focus: { id: 'Bandingkan pendekatan data terbatas untuk sintesis, konversi, dan pengenalan wicara, termasuk pada ragam campur kode dan satu bahasa daerah prioritas.', en: 'Compare low-resource approaches to speech synthesis, conversion, and recognition, including code-switched speech and one priority regional language.' }
+  output: { id: 'Prototipe riset dan laporan perbandingan dengan model acuan.', en: 'Research prototypes and a comparison against baselines.' }
+- year: 2029
+  title: { id: Keamanan dan ketahanan model, en: Model security and robustness }
+  focus: { id: 'Uji deteksi suara palsu dan ketahanan lintas kondisi rekaman. Telaah perbedaan kinerja menurut bahasa, ragam tutur, dan kondisi kebisingan.', en: 'Evaluate audio spoofing detection and robustness across recording conditions. Examine performance differences by language, speech variety, and noise level.' }
+  output: { id: 'Protokol evaluasi dan laporan ketahanan serta keterbatasan model.', en: 'An evaluation protocol and a report on robustness and limitations.' }
+- year: 2030
+  title: { id: Uji coba penerapan, en: Applied pilot }
+  focus: { id: 'Bila ada mitra, pilih satu kebutuhan pendidikan atau layanan publik daerah. Uji purwarupa secara terbatas dan kumpulkan umpan balik pengguna.', en: 'If a partner is available, choose one regional education or public-service need. Run a limited prototype trial and collect user feedback.' }
+  output: { id: 'Purwarupa, hasil uji terbatas, dan daftar perbaikan.', en: 'A prototype, limited-trial findings, and a list of improvements.' }
+- year: 2031
+  title: { id: Konsolidasi dan diseminasi, en: Consolidation and dissemination }
+  focus: { id: 'Satukan metode dan hasil evaluasi menjadi perangkat riset yang dapat direplikasi. Siapkan publikasi dan dokumentasi; bagikan hanya aset yang izin dan lisensinya memungkinkan.', en: 'Consolidate methods and evaluation results into a reproducible research toolkit. Prepare papers and documentation, and share only assets that permissions and licenses allow.' }
+  output: { id: 'Dokumentasi replikasi, naskah publikasi, dan aset yang siap dibagikan jika diizinkan.', en: 'Replication documentation, manuscripts, and assets ready to share where permitted.' }

@@ -1,0 +1,22 @@
+<ul class="member-grid" role="list">
+{% for member in include.members %}
+  <li class="member-card">
+    <div class="member-photo">
+      {% assign photo_prefix = member.photo | slice: 0, 16 %}
+      {% assign photo_file = site.static_files | where: 'path', member.photo | first %}
+      {% if photo_prefix == '/images/members/' and photo_file %}
+        <img src="{{ member.photo | relative_url | escape }}" alt="" width="96" height="96" loading="lazy" decoding="async">
+      {% else %}
+        <svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false"><circle cx="24" cy="17" r="7"/><path d="M10 40c0-8 6-13 14-13s14 5 14 13z"/></svg>
+      {% endif %}
+    </div>
+    <div class="member-card__text">
+      <strong>{{ member.name | escape }}</strong>
+      <p>{% include bilingual-inline.html id=member.field.id en=member.field.en %}</p>
+      {% if member.subtopic.id and member.subtopic.id != '' and member.subtopic.en and member.subtopic.en != '' %}
+        <p class="member-card__subtopic">{% include bilingual-inline.html id=member.subtopic.id en=member.subtopic.en %}</p>
+      {% endif %}
+    </div>
+  </li>
+{% endfor %}
+</ul>

@@ -1,6 +1,6 @@
 <ul class="lab-areas__grid">
   {% for cluster in include.clusters %}
-    <li><span class="lab-areas__number">{{ cluster.code }}</span>
+    <li>{% if include.illustrated %}<div class="research-cluster-meta"><span class="research-cluster-icon">{% include research-icon.html kind=cluster.code %}</span><span class="research-cluster-code">{{ cluster.code }}</span></div>{% else %}<span class="lab-areas__number">{{ cluster.code }}</span>{% endif %}
       <h4>{% include bilingual-inline.html id=cluster.title.id en=cluster.title.en %}</h4>
       <p>{% include bilingual-inline.html id=cluster.body.id en=cluster.body.en %}</p>
     </li>

@@ -1,0 +1,43 @@
+---
+layout: archive
+archive_class: members-directory
+title: "Anggota / Members"
+title_id: "Anggota"
+title_en: "Members"
+permalink: /members/
+author_profile: false
+search_index: true
+seo_title: "Bimbingan Mahasiswa | SLD Lab Members"
+description: "Mahasiswa bimbingan tugas akhir S1 dan tesis S2 bersama Bima Prihasto, Ph.D."
+---
+{% assign member_roster = site.data.members %}
+{% if site.search_preview and site.members_private_roster %}
+  {% assign member_roster = site.members_private_roster %}
+  <p class="member-preview-note">{% include bilingual-inline.html id="Pratinjau privat. Daftar belum ditayangkan di situs resmi." en="Private preview. This list is not on the official site yet." %}</p>
+{% endif %}
+{% if member_roster and member_roster != empty %}
+  {% assign active_members = member_roster | where: 'status', 'active' | sort_natural: 'name' %}
+  {% assign alumni_members = member_roster | where: 'status', 'alumni' %}
+  {% assign member_levels = 'S1,S2' | split: ',' %}
+  <p>{% include bilingual-inline.html id="Mahasiswa bimbingan tugas akhir S1 dan tesis S2." en="Students supervised for undergraduate final projects and master’s theses." %}</p>
+  <p>{% include bilingual-inline.html id="Subtopik ditampilkan jika tersedia." en="Research subtopics are shown where available." %}</p>
+  <p><a href="#members-active">{% include bilingual-inline.html id="Mahasiswa aktif" en="Current students" %} ({{ active_members.size }})</a> · <a href="#members-alumni">{% include bilingual-inline.html id="Alumni" en="Alumni" %}</a></p>
+  <h2 id="members-active">{% include bilingual-inline.html id="Mahasiswa aktif" en="Current students" %}</h2>
+  {% include member-levels.html levels=member_levels roster=active_members status="active" %}
+  <h2 id="members-alumni">{% include bilingual-inline.html id="Alumni" en="Alumni" %}</h2>
+  <p>{% include bilingual-inline.html id="Dalam setiap jenjang, alumni dikelompokkan menurut tahun seminar hasil (Semhas)." en="Within each degree level, alumni are grouped by the year of their results seminar (Semhas)." %}</p>
+  {% include member-levels.html levels=member_levels roster=alumni_members status="alumni" %}
+{% else %}
+<p>{% include bilingual-inline.html id="Ringkasan bimbingan tugas akhir S1 dan tesis S2 oleh Bima Prihasto, Ph.D., berdasarkan catatan bimbingan per 6 Desember 2026. Data tidak mencakup mahasiswa yang mengundurkan diri." en="Summary of undergraduate final projects and master’s theses supervised by Bima Prihasto, Ph.D., based on supervision records as of 6 December 2026. Withdrawn students are excluded." %}</p>
+<h2>{% include bilingual-inline.html id="Tugas akhir S1 · 79 catatan" en="Undergraduate final projects · 79 records" %}</h2>
+<ul>
+  <li>{% include bilingual-inline.html id="Visi komputer (CV) — 29" en="Computer vision (CV) — 29" %}</li>
+  <li>{% include bilingual-inline.html id="Pemrosesan wicara — 18" en="Speech processing — 18" %}</li>
+  <li>{% include bilingual-inline.html id="Pemrosesan bahasa alami (NLP) — 13" en="Natural language processing (NLP) — 13" %}</li>
+  <li>{% include bilingual-inline.html id="Sains data — 12" en="Data science — 12" %}</li>
+  <li>{% include bilingual-inline.html id="Rekayasa perangkat lunak (RPL) — 7" en="Software engineering — 7" %}</li>
+</ul>
+<h2>{% include bilingual-inline.html id="Tesis S2 · 4 catatan" en="Master’s theses · 4 records" %}</h2>
+<ul><li>{% include bilingual-inline.html id="Sains data — 4" en="Data science — 4" %}</li></ul>
+{% endif %}
+<p><a href="{{ '/bimbingan-penelitian/' | relative_url }}">{% include bilingual-inline.html id="Informasi bimbingan penelitian" en="Research supervision information" %}</a></p>
