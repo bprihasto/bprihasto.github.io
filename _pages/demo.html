@@ -7,3 +7,9 @@ permalink: /demo/
 author_profile: false
 search_index: false
 ---
+<link rel="stylesheet" href="{{ '/assets/css/lab-demos.css' | relative_url }}">
+<div class="lab-demos">
+  {% include lab-demos.html locale='id' %}
+  {% include lab-demos.html locale='en' %}
+</div>
+<script defer src="{{ '/assets/js/lab-demos.js' | relative_url }}"></script>

@@ -1,0 +1,63 @@
+{% assign locale = include.locale %}
+{% if locale == 'id' %}
+  {% assign heading = 'Demo Riset SLD Lab' %}
+  {% assign intro = 'Jelajahi riset keamanan dan pemrosesan wicara. Saat tersedia, tonton demonstrasi atau coba modelnya langsung.' %}
+  {% assign pending = 'Video dan demo interaktif belum tersedia' %}
+  {% assign open_space = 'Coba di Hugging Face' %}
+  {% assign play_video = 'Putar video di sini' %}
+  {% assign open_video = 'Buka di YouTube' %}
+{% else %}
+  {% assign heading = 'SLD Lab Research Demos' %}
+  {% assign intro = 'Explore our work on speech security and processing. When available, watch a walkthrough or try the model yourself.' %}
+  {% assign pending = 'Video and interactive demo not yet available' %}
+  {% assign open_space = 'Try on Hugging Face' %}
+  {% assign play_video = 'Play video here' %}
+  {% assign open_video = 'Open on YouTube' %}
+{% endif %}
+<section lang="{{ locale }}" aria-labelledby="demo-heading-{{ locale }}">
+  <div class="lab-demos__intro">
+    <h2 id="demo-heading-{{ locale }}">{{ heading }}</h2>
+    <p>{{ intro }}</p>
+  </div>
+  <div class="lab-demos__grid">
+    {% for demo in site.data.lab_demos %}
+    {% assign copy = demo[locale] %}
+    {% assign video_id = demo.youtube_id | default: '' | strip %}
+    {% assign video_escaped = video_id | url_encode %}
+    {% assign space_url = demo.space_url | default: '' | strip %}
+    {% assign space_base = 'https://huggingface.co/spaces/' %}
+    {% assign space_prefix = space_url | slice: 0, space_base.size %}
+    {% assign space_tail = space_url | remove_first: space_base | split: '/' %}
+    {% assign has_video = false %}{% assign has_space = false %}
+    {% if video_id.size == 11 and video_escaped == video_id %}{% assign has_video = true %}{% endif %}
+    {% if space_prefix == 'https://huggingface.co/spaces/' and space_tail.size >= 2 %}{% assign has_space = true %}{% endif %}
+    <article class="lab-demo" aria-labelledby="demo-{{ demo.slug | escape }}-{{ locale }}">
+      <div class="lab-demo__visual{% if demo.type == 'security' %} lab-demo__visual--security{% endif %}">
+        <svg viewBox="0 0 160 56" width="160" height="56" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          {% if demo.type == 'security' %}
+          <path d="M80 4 102 13v13c0 12-9 20-22 26-13-6-22-14-22-26V13zM67 28h6l4-9 6 17 4-8h6M16 28h29m70 0h29"/>
+          {% else %}
+          <path d="M12 28h15l6-12 8 24 7-12h25m0 0c13 0 13-15 29-15h10l6-7 7 14 7-7h16M73 28c13 0 13 15 29 15h10l6-7 7 14 7-7h16"/>
+          {% endif %}
+        </svg>
+      </div>
+      <div class="lab-demo__content">
+        <span class="lab-demo__tag">{{ copy.field | escape }}</span>
+        <h3 id="demo-{{ demo.slug | escape }}-{{ locale }}">{{ copy.title | escape }}</h3>
+        <p>{{ copy.summary | escape }}</p>
+        {% if has_video %}
+          <div class="lab-demo__player" data-demo-video>
+            <button type="button" class="lab-demo__button" hidden aria-label="{{ play_video }}: {{ copy.title | escape }}">{{ play_video }}</button>
+            <template><iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/{{ video_escaped }}" title="YouTube: {{ copy.title | escape }}" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen tabindex="0"></iframe></template>
+          </div>
+        {% endif %}
+        <div class="lab-demo__actions">
+          {% if has_space %}<a class="lab-demo__button" href="{{ space_url | escape }}" target="_blank" rel="noopener noreferrer" aria-label="{{ open_space }}: {{ copy.title | escape }}">{{ open_space }} <span aria-hidden="true">↗</span></a>{% endif %}
+          {% if has_video %}<a href="https://www.youtube.com/watch?v={{ video_escaped }}" target="_blank" rel="noopener noreferrer" aria-label="{{ open_video }}: {{ copy.title | escape }}">{{ open_video }} <span aria-hidden="true">↗</span></a>{% endif %}
+          {% unless has_video or has_space %}<span class="lab-demo__pending">{{ pending }}</span>{% endunless %}
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>

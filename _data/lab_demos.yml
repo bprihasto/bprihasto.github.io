@@ -1,0 +1,28 @@
+# Add one entry per project. Use a unique slug and localized title/summary.
+# youtube_id: the 11-character video ID (not the whole URL); embedding must be enabled.
+# space_url: full HTTPS URL under https://huggingface.co/spaces/.
+# Empty media fields leave out the corresponding actions.
+- slug: spoofing-detection
+  type: security
+  youtube_id: ''
+  space_url: ''
+  id:
+    field: Keamanan Wicara
+    title: Deteksi Pemalsuan Suara
+    summary: Bagaimana model membedakan wicara autentik dari audio palsu? Demo ini berfokus pada deteksi pemalsuan suara.
+  en:
+    field: Speech Security
+    title: Voice Spoofing Detection
+    summary: How can a model distinguish genuine speech from spoofed audio? This demo focuses on voice spoofing detection.
+- slug: speech-separation
+  type: separation
+  youtube_id: ''
+  space_url: ''
+  id:
+    field: Pemrosesan Wicara
+    title: Pemisahan Wicara
+    summary: Bagaimana suara orang yang berbicara bersamaan dapat dipisahkan dari satu rekaman? Demo ini berfokus pada pemisahan wicara.
+  en:
+    field: Speech Processing
+    title: Speech Separation
+    summary: How can overlapping speakers be separated from a single recording? This demo focuses on speech separation.
